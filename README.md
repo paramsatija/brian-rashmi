@@ -1,36 +1,129 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rashmi Agarwal Portfolio Website
 
-## Getting Started
+A sophisticated portfolio website for Rashmi Agarwal - celebrated entrepreneur, artist, designer, and philanthropist. This website showcases her remarkable journey, artwork, achievements, and contributions to the worlds of business, art, and philanthropy.
 
-First, run the development server:
+## 🎨 Design Philosophy
+
+The website reflects Rashmi's identity through:
+- **Elegant Color Palette**: Deep crimson (`#4c020f`) as the primary brand color, complemented by accent gold and warm cream backgrounds
+- **Sophisticated Typography**: Playfair Display for headings and Montserrat for body text
+- **Modern Animations**: Powered by framer-motion for smooth, engaging interactions
+- **Artistic Elements**: Animated doodles and illustrations throughout the site
+
+## 🚀 Technology Stack
+
+- **Framework**: Next.js 15 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Animations**: Framer Motion
+- **Performance**: Turbopack for fast development
+- **Font Optimization**: Next.js Font Optimization with Google Fonts
+
+## 📦 Getting Started
+
+### Prerequisites
+
+- Node.js 18.17 or later
+- npm, yarn, pnpm, or bun
+
+### Installation
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🎯 Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Hero Section
+- Animated card stack showcasing artwork with rotation and stacking effects
+- Sequential text animations for roles (Artist, Entrepreneur, Designer, Producer)
+- Floating username tags with smooth animations
+- Decorative butterfly element
+- Responsive design for all screen sizes
 
-## Learn More
+### Planned Sections
+- About Page with journey timeline
+- Portfolio with filterable gallery
+- Awards & Press recognition
+- Contact page with social links
 
-To learn more about Next.js, take a look at the following resources:
+## 🎨 Color Scheme
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```css
+Primary: #4c020f (Deep Crimson)
+Accent: #D4AF37 (Gold)
+Background: #FDF8F0 (Cream)
+Text: #2d2d2d (Charcoal)
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📁 Project Structure
 
-## Deploy on Vercel
+```
+app/
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx          # Root layout with fonts
+│   │   ├── page.tsx             # Home page
+│   │   └── globals.css          # Global styles
+│   └── components/
+│       └── hero/
+│           └── HeroSection.tsx  # Animated hero section
+├── public/
+│   └── images/                  # Artwork and media assets
+├── package.json
+└── README.md
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🛠️ Development
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The project uses:
+- **Turbopack**: Fast bundler for development
+- **ESLint**: Code quality and consistency
+- **TypeScript**: Type safety
+- **Tailwind CSS**: Utility-first styling
+
+## 📝 Customization
+
+To customize the hero section artwork:
+1. Add your images to `public/images/`
+2. Update the `artworkCards` array in `src/components/hero/HeroSection.tsx`
+3. Replace placeholder content with actual artwork
+
+## 🌐 Deployment
+
+This Next.js application can be deployed on:
+- Vercel (recommended)
+- Netlify
+- AWS Amplify
+- Any platform supporting Node.js
+
+Check out the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## 👤 About Rashmi Agarwal
+
+Rashmi Agarwal is an Indian expatriate based in Qatar since 2005. She is:
+- Founder and Chairperson of MAPS International WLL
+- Founder of Qatar International Art Festival (QIAF)
+- Award-winning entrepreneur (Best NRI Women Entrepreneur Award 2019)
+- Designer of custom Abbaya for HH Sheikha Moza bint Nasser
+- Board Member of SPIN-USA
+- Chairperson at Human Rights International Federation of India
+
+Her distinctive personal style emanates joy and peace, and she views creativity and painting as meditation.
+
+## 📄 License
+
+This is a private portfolio project for Rashmi Agarwal.
+
