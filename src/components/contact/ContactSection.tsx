@@ -118,56 +118,131 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="relative py-16 sm:py-20 md:py-24 bg-white overflow-hidden min-h-screen flex items-center">
-      {/* Floating Name Badges - Similar to the reference design */}
+    <section className="relative py-16 sm:py-20 md:py-24 bg-gradient-to-br from-[#4c020f] via-[#6a0414] to-[#4c020f] overflow-hidden min-h-screen flex items-center">
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        {/* Gradient Orbs */}
+        <motion.div
+          className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-[#D4AF37]/30 to-transparent rounded-full blur-3xl"
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.5, 0.3],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+        <motion.div
+          className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-br from-[#FDF8F0]/20 to-transparent rounded-full blur-3xl"
+          animate={{
+            scale: [1, 1.3, 1],
+            opacity: [0.2, 0.4, 0.2],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 1,
+          }}
+        />
+        <motion.div
+          className="absolute top-1/2 left-1/2 w-80 h-80 bg-gradient-to-br from-purple-500/20 to-transparent rounded-full blur-3xl"
+          animate={{
+            scale: [1, 1.4, 1],
+            opacity: [0.15, 0.3, 0.15],
+            x: [-50, 50, -50],
+            y: [-50, 50, -50],
+          }}
+          transition={{
+            duration: 15,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 2,
+          }}
+        />
+
+        {/* Floating Shapes */}
+        {[...Array(20)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-2 h-2 rounded-full"
+            style={{
+              top: `${Math.random() * 100}%`,
+              left: `${Math.random() * 100}%`,
+              background: i % 3 === 0 ? '#D4AF37' : i % 2 === 0 ? '#FDF8F0' : '#ff69b4',
+            }}
+            animate={{
+              y: [0, -30, 0],
+              opacity: [0, 1, 0],
+              scale: [0, 1.5, 0],
+            }}
+            transition={{
+              duration: 3 + Math.random() * 3,
+              repeat: Infinity,
+              delay: Math.random() * 5,
+              ease: "easeInOut",
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Floating Interactive Elements */}
       <motion.div
-        className="absolute top-[15%] right-[8%] bg-[#4c020f] text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-lg z-10"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: [0, -15, 0] }}
+        className="absolute top-[15%] right-[8%] bg-gradient-to-br from-[#D4AF37] to-[#FFD700] text-[#2d2d2d] px-6 py-3 rounded-full text-sm font-bold shadow-2xl z-10 backdrop-blur-sm border-2 border-[#FDF8F0]/30"
+        initial={{ opacity: 0, y: -20, rotate: -15 }}
+        animate={{ opacity: 1, y: [0, -15, 0], rotate: [-15, 0, -15] }}
         transition={{
           opacity: { duration: 0.6, delay: 1 },
-          y: { duration: 3, repeat: Infinity, ease: "easeInOut", delay: 1 }
+          y: { duration: 3, repeat: Infinity, ease: "easeInOut", delay: 1 },
+          rotate: { duration: 4, repeat: Infinity, ease: "easeInOut" }
         }}
+        whileHover={{ scale: 1.1, rotate: 5 }}
       >
-        @rashmi
+        ✨ Artist
       </motion.div>
 
       <motion.div
-        className="absolute top-[25%] left-[12%] bg-blue-500 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-lg z-10"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: [0, -12, 0] }}
+        className="absolute top-[25%] left-[12%] bg-gradient-to-br from-purple-500 to-pink-500 text-white px-6 py-3 rounded-full text-sm font-bold shadow-2xl z-10 backdrop-blur-sm border-2 border-white/30"
+        initial={{ opacity: 0, y: -20, rotate: 15 }}
+        animate={{ opacity: 1, y: [0, -12, 0], rotate: [15, 0, 15] }}
         transition={{
           opacity: { duration: 0.6, delay: 1.3 },
-          y: { duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1.3 }
+          y: { duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1.3 },
+          rotate: { duration: 4.5, repeat: Infinity, ease: "easeInOut" }
         }}
+        whileHover={{ scale: 1.1, rotate: -5 }}
       >
-        @artist
+        🎨 Designer
       </motion.div>
 
       <motion.div
-        className="absolute bottom-[20%] right-[15%] bg-teal-500 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-lg z-10"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: [0, 12, 0] }}
+        className="absolute bottom-[20%] right-[15%] bg-gradient-to-br from-teal-400 to-cyan-500 text-white px-6 py-3 rounded-full text-sm font-bold shadow-2xl z-10 backdrop-blur-sm border-2 border-white/30"
+        initial={{ opacity: 0, y: 20, rotate: -10 }}
+        animate={{ opacity: 1, y: [0, 12, 0], rotate: [-10, 5, -10] }}
         transition={{
           opacity: { duration: 0.6, delay: 1.6 },
-          y: { duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1.6 }
+          y: { duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1.6 },
+          rotate: { duration: 5, repeat: Infinity, ease: "easeInOut" }
         }}
+        whileHover={{ scale: 1.1, rotate: 10 }}
       >
-        @designer
+        🏆 Entrepreneur
       </motion.div>
 
-      {/* Subtle decorative elements */}
+      {/* Decorative geometric shapes */}
       <motion.div
-        className="absolute top-[40%] right-[5%] w-20 h-20 opacity-5"
+        className="absolute top-[40%] right-[5%] w-24 h-24 opacity-20"
         animate={{ rotate: 360 }}
         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
       >
-        <svg viewBox="0 0 100 100" className="w-full h-full text-gray-400">
-          <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" strokeWidth="2" />
+        <svg viewBox="0 0 100 100" className="w-full h-full text-[#D4AF37]">
+          <path d="M50 10 L61 35 L88 35 L67 52 L77 77 L50 60 L23 77 L33 52 L12 35 L39 35 Z" fill="currentColor" />
         </svg>
       </motion.div>
 
-      <div className="container mx-auto px-4 sm:px-6 md:px-8" ref={containerRef}>
+      <div className="container mx-auto px-4 sm:px-6 md:px-8 relative z-10" ref={containerRef}>
         {/* Section Header */}
         <motion.div
           className="text-center mb-12 sm:mb-16 md:mb-20"
@@ -175,25 +250,60 @@ export default function ContactSection() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <motion.h2
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6"
-          
+          <motion.div
+            className="mb-6"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.8, delay: 0.2 }}
           >
-            Let's{" "}
+            <span className="text-sm font-medium tracking-[0.3em] text-[#D4AF37] uppercase">
+              Get In Touch
+            </span>
+          </motion.div>
+
+          <motion.h2
+            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light mb-6 tracking-tight"
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.3 }}
+          >
+            <span className="text-[#FDF8F0] block mb-2">Let's Create</span>
             <motion.span
-              className="text-[#4c020f]"
-              initial={{ opacity: 0, x: -20 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#FFD700] to-[#D4AF37] font-normal"
+              animate={{
+                backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+              }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              style={{
+                backgroundSize: "200% 100%",
+              }}
             >
-              Connect
+              Together
             </motion.span>
           </motion.h2>
+
+          <motion.div
+            className="flex items-center justify-center gap-4 mb-8"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.8, delay: 0.5 }}
+          >
+            <div className="w-16 h-[2px] bg-gradient-to-r from-transparent to-[#FDF8F0]" />
+            <div className="w-3 h-3 rounded-full bg-[#D4AF37] animate-pulse" />
+            <div className="w-32 h-[2px] bg-gradient-to-r from-[#FDF8F0] to-[#D4AF37]" />
+            <div className="w-3 h-3 rounded-full bg-[#FDF8F0] animate-pulse" />
+            <div className="w-16 h-[2px] bg-gradient-to-r from-[#D4AF37] to-transparent" />
+          </motion.div>
+
           <motion.p
-            className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto"
+            className="text-lg sm:text-xl text-[#FDF8F0]/80 max-w-2xl mx-auto font-light leading-relaxed"
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
           >
             I'd love to hear from you about collaborations, projects, or just to connect.
           </motion.p>
@@ -205,13 +315,12 @@ export default function ContactSection() {
             {/* Contact Methods */}
             <div>
               <motion.h3
-                className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6"
-                
+                className="text-2xl sm:text-3xl font-light text-[#FDF8F0] mb-6"
                 initial={{ opacity: 0, x: -30 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.4 }}
               >
-                Get in Touch
+                Direct Contact
               </motion.h3>
               <div className="space-y-4">
                 {contactInfo.map((info, index) => (
@@ -222,14 +331,34 @@ export default function ContactSection() {
                     initial={{ opacity: 0, x: -30 }}
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
                     transition={{ duration: 0.6, delay: 0.5 + index * 0.1 }}
-                    whileHover={{ x: 5 }}
+                    whileHover={{ x: 5, scale: 1.02 }}
                   >
-                    <div className="bg-white rounded-2xl p-5 sm:p-6 flex items-center gap-4 shadow-md hover:shadow-xl transition-all border border-gray-100">
-                      <div className="text-4xl sm:text-5xl">{info.icon}</div>
-                      <div>
-                        <p className="text-xs sm:text-sm text-gray-500 mb-1 uppercase tracking-wide font-medium">{info.label}</p>
-                        <p className="text-base sm:text-lg font-semibold text-gray-900">{info.value}</p>
+                    <div className="relative overflow-hidden bg-gradient-to-br from-[#FDF8F0]/10 to-[#FDF8F0]/5 backdrop-blur-xl rounded-2xl p-6 flex items-center gap-4 shadow-lg hover:shadow-2xl transition-all border border-[#FDF8F0]/20 hover:border-[#D4AF37]/50">
+                      {/* Animated gradient overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-[#D4AF37]/0 via-[#D4AF37]/10 to-[#D4AF37]/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                      
+                      <motion.div 
+                        className="relative z-10 text-5xl"
+                        whileHover={{ rotate: 360, scale: 1.2 }}
+                        transition={{ duration: 0.6 }}
+                      >
+                        {info.icon}
+                      </motion.div>
+                      <div className="relative z-10">
+                        <p className="text-xs sm:text-sm text-[#D4AF37] mb-1 uppercase tracking-wide font-medium">{info.label}</p>
+                        <p className="text-base sm:text-lg font-semibold text-[#FDF8F0] group-hover:text-[#D4AF37] transition-colors">{info.value}</p>
                       </div>
+
+                      {/* Arrow indicator */}
+                      <motion.div 
+                        className="ml-auto relative z-10 text-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity"
+                        initial={{ x: -10 }}
+                        whileHover={{ x: 0 }}
+                      >
+                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                      </motion.div>
                     </div>
                   </motion.a>
                 ))}
@@ -270,40 +399,47 @@ export default function ContactSection() {
             {/* Organizations */}
             <div>
               <motion.h3
-                className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6"
-              
+                className="text-2xl sm:text-3xl font-light text-[#FDF8F0] mb-6"
                 initial={{ opacity: 0, x: -30 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.6, delay: 1 }}
               >
-                Organizations
+                My Organizations
               </motion.h3>
               <div className="space-y-4">
                 {organizations.map((org, index) => (
                   <motion.div
                     key={org.id}
-                    className="bg-gradient-to-br from-gray-50 to-white rounded-xl p-5 sm:p-6 shadow-md hover:shadow-xl transition-all border border-gray-100"
+                    className="group relative overflow-hidden bg-gradient-to-br from-[#FDF8F0]/10 to-[#FDF8F0]/5 backdrop-blur-xl rounded-xl p-5 sm:p-6 shadow-lg hover:shadow-2xl transition-all border border-[#FDF8F0]/20 hover:border-[#D4AF37]/50"
                     initial={{ opacity: 0, x: -30 }}
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
                     transition={{ duration: 0.6, delay: 1.1 + index * 0.1 }}
                     whileHover={{ x: 5, scale: 1.02 }}
                   >
-                    <div className="flex items-start gap-3">
+                    {/* Animated gradient overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-purple-500/0 via-pink-500/10 to-purple-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    
+                    <div className="relative z-10 flex items-start gap-3">
                       <motion.div 
                         className="text-3xl sm:text-4xl"
-                        whileHover={{ rotate: 10, scale: 1.1 }}
+                        whileHover={{ rotate: [0, -10, 10, -10, 0], scale: 1.2 }}
+                        transition={{ duration: 0.5 }}
                       >
                         {org.icon}
                       </motion.div>
                       <div className="flex-1">
-                        <h4 className="font-bold text-gray-900 text-base sm:text-lg mb-1">{org.name}</h4>
-                        <p className="text-sm text-[#4c020f] mb-2 font-medium">{org.role}</p>
+                        <h4 className="font-semibold text-[#FDF8F0] text-base sm:text-lg mb-1 group-hover:text-[#D4AF37] transition-colors">{org.name}</h4>
+                        <p className="text-sm text-[#D4AF37] mb-2 font-medium">{org.role}</p>
                         <a
                           href={org.link}
-                          className="text-xs sm:text-sm text-gray-600 hover:text-[#4c020f] transition-colors inline-flex items-center gap-1"
+                          className="text-xs sm:text-sm text-[#FDF8F0]/70 hover:text-[#D4AF37] transition-colors inline-flex items-center gap-2 group-hover:gap-3 duration-300"
                         >
                           {org.website}
-                          {org.link !== "#" && <span>→</span>}
+                          {org.link !== "#" && (
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                          )}
                         </a>
                       </div>
                     </div>
@@ -319,17 +455,41 @@ export default function ContactSection() {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.6 }}
           >
-            <div className="bg-gradient-to-br from-gray-50 to-white rounded-3xl shadow-2xl p-6 sm:p-8 md:p-10 border border-gray-200">
-              <h3
-                className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 sm:mb-8"
-                
-              >
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#FDF8F0]/15 to-[#FDF8F0]/5 backdrop-blur-2xl rounded-3xl shadow-2xl p-6 sm:p-8 md:p-10 border border-[#FDF8F0]/30">
+              {/* Animated corner accents */}
+              <div className="absolute top-0 left-0 w-20 h-20 border-t-2 border-l-2 border-[#D4AF37] opacity-50" />
+              <div className="absolute bottom-0 right-0 w-20 h-20 border-b-2 border-r-2 border-[#D4AF37] opacity-50" />
+              
+              {/* Floating particles inside form */}
+              <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                {[...Array(10)].map((_, i) => (
+                  <motion.div
+                    key={i}
+                    className="absolute w-1 h-1 rounded-full bg-[#D4AF37]"
+                    style={{
+                      top: `${Math.random() * 100}%`,
+                      left: `${Math.random() * 100}%`,
+                    }}
+                    animate={{
+                      y: [0, -20, 0],
+                      opacity: [0, 0.6, 0],
+                    }}
+                    transition={{
+                      duration: 2 + Math.random() * 2,
+                      repeat: Infinity,
+                      delay: Math.random() * 3,
+                    }}
+                  />
+                ))}
+              </div>
+
+              <h3 className="relative z-10 text-2xl sm:text-3xl font-light text-[#FDF8F0] mb-6 sm:mb-8">
                 Send a Message
               </h3>
 
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="relative z-10 space-y-5">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="name" className="block text-sm font-medium text-[#D4AF37] mb-2">
                     Your Name
                   </label>
                   <input
@@ -339,13 +499,13 @@ export default function ContactSection() {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3.5 rounded-xl border-2 border-gray-200 focus:border-[#4c020f] focus:outline-none transition-colors bg-white"
+                    className="w-full px-4 py-3.5 rounded-xl border-2 border-[#FDF8F0]/30 bg-[#FDF8F0]/10 backdrop-blur-sm focus:border-[#D4AF37] focus:bg-[#FDF8F0]/20 focus:outline-none transition-all text-[#FDF8F0] placeholder-[#FDF8F0]/50"
                     placeholder="John Doe"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="email" className="block text-sm font-medium text-[#D4AF37] mb-2">
                     Email Address
                   </label>
                   <input
@@ -355,13 +515,13 @@ export default function ContactSection() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3.5 rounded-xl border-2 border-gray-200 focus:border-[#4c020f] focus:outline-none transition-colors bg-white"
+                    className="w-full px-4 py-3.5 rounded-xl border-2 border-[#FDF8F0]/30 bg-[#FDF8F0]/10 backdrop-blur-sm focus:border-[#D4AF37] focus:bg-[#FDF8F0]/20 focus:outline-none transition-all text-[#FDF8F0] placeholder-[#FDF8F0]/50"
                     placeholder="john@example.com"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="subject" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="subject" className="block text-sm font-medium text-[#D4AF37] mb-2">
                     Subject
                   </label>
                   <input
@@ -371,13 +531,13 @@ export default function ContactSection() {
                     value={formData.subject}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3.5 rounded-xl border-2 border-gray-200 focus:border-[#4c020f] focus:outline-none transition-colors bg-white"
+                    className="w-full px-4 py-3.5 rounded-xl border-2 border-[#FDF8F0]/30 bg-[#FDF8F0]/10 backdrop-blur-sm focus:border-[#D4AF37] focus:bg-[#FDF8F0]/20 focus:outline-none transition-all text-[#FDF8F0] placeholder-[#FDF8F0]/50"
                     placeholder="Project Inquiry"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="message" className="block text-sm font-medium text-[#D4AF37] mb-2">
                     Message
                   </label>
                   <textarea
@@ -387,32 +547,46 @@ export default function ContactSection() {
                     onChange={handleChange}
                     required
                     rows={5}
-                    className="w-full px-4 py-3.5 rounded-xl border-2 border-gray-200 focus:border-[#4c020f] focus:outline-none transition-colors resize-none bg-white"
+                    className="w-full px-4 py-3.5 rounded-xl border-2 border-[#FDF8F0]/30 bg-[#FDF8F0]/10 backdrop-blur-sm focus:border-[#D4AF37] focus:bg-[#FDF8F0]/20 focus:outline-none transition-all resize-none text-[#FDF8F0] placeholder-[#FDF8F0]/50"
                     placeholder="Tell me about your project..."
                   />
                 </div>
 
                 <motion.button
                   type="submit"
-                  className={`w-full py-4 rounded-xl font-semibold text-base transition-all ${
+                  className={`relative overflow-hidden w-full py-4 rounded-xl font-semibold text-base transition-all ${
                     formStatus === "sent"
-                      ? "bg-green-600 text-white"
-                      : "bg-[#4c020f] text-white hover:bg-[#6a0310] shadow-lg hover:shadow-xl"
+                      ? "bg-gradient-to-r from-green-500 to-emerald-600 text-white"
+                      : "bg-gradient-to-r from-[#D4AF37] to-[#FFD700] text-[#2d2d2d] hover:shadow-2xl hover:shadow-[#D4AF37]/50"
                   }`}
                   whileHover={{ scale: formStatus === "idle" ? 1.02 : 1 }}
                   whileTap={{ scale: formStatus === "idle" ? 0.98 : 1 }}
                   disabled={formStatus === "sending" || formStatus === "sent"}
                 >
-                  {formStatus === "idle" && "Send Message →"}
-                  {formStatus === "sending" && "Sending..."}
-                  {formStatus === "sent" && "✓ Message Sent!"}
-                  {formStatus === "error" && "Try Again"}
+                  {/* Button shine effect */}
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                    animate={{
+                      x: ["-100%", "100%"],
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      repeatDelay: 1,
+                    }}
+                  />
+                  <span className="relative z-10">
+                    {formStatus === "idle" && "Send Message →"}
+                    {formStatus === "sending" && "Sending..."}
+                    {formStatus === "sent" && "✓ Message Sent!"}
+                    {formStatus === "error" && "Try Again"}
+                  </span>
                 </motion.button>
               </form>
 
               {formStatus === "sent" && (
                 <motion.p
-                  className="mt-4 text-center text-green-600 font-medium text-sm"
+                  className="mt-4 text-center text-[#D4AF37] font-medium text-sm"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                 >

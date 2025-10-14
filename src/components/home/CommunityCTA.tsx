@@ -163,7 +163,7 @@ export default function CommunityCTA() {
                         </motion.button>
 
                         <motion.button
-                            className="px-8 py-3 bg-white text-[#4c020f] border-2 border-[#4c020f] rounded-full font-semibold text-base hover:bg-[#4c020f] hover:text-white transition-colors"
+                            className="px-8 py-3 bg-[#FDF8F0] text-[#4c020f] border-2 border-[#4c020f] rounded-full font-semibold text-base hover:bg-[#4c020f] hover:text-white transition-colors"
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             onClick={() => router.push('/portfolio')}

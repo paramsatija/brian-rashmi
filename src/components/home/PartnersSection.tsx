@@ -81,7 +81,7 @@ export default function PartnersSection() {
   );
 
   return (
-    <section className="relative py-20 px-4 md:px-8 bg-white overflow-hidden">
+    <section className="relative py-20 px-4 md:px-8 bg-[#4c020f] overflow-hidden">
       {/* Background decorative elements */}
       <motion.div
         className="absolute top-10 right-10 w-32 h-32 opacity-5"
@@ -118,14 +118,14 @@ export default function PartnersSection() {
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="w-20 h-1 bg-gradient-to-r from-[#4c020f] to-[#D4AF37] mx-auto mb-6"
+            className="w-20 h-1 bg-gradient-to-r from-[#D4AF37] to-[#FDF8F0] mx-auto mb-6"
           />
           
-          <h2 className="text-4xl md:text-5xl font-serif text-[#2d2d2d] mb-4">
-            Trusted by the <span className="text-[#4c020f]">best</span>.
+          <h2 className="text-4xl md:text-5xl font-serif text-white mb-4">
+            Trusted by the <span className="text-[#D4AF37]">best</span>.
           </h2>
           
-          <p className="text-base md:text-lg text-[#2d2d2d]/70 max-w-2xl mx-auto">
+          <p className="text-base md:text-lg text-white/80 max-w-2xl mx-auto">
             Our growth and collaborations are built on partnerships with leading institutions and organizations
           </p>
         </motion.div>
@@ -149,9 +149,9 @@ export default function PartnersSection() {
                 whileHover={{ y: -5, scale: 1.05 }}
                 className="relative group"
               >
-                <div className="flex flex-col items-center justify-center p-6 rounded-2xl bg-gradient-to-br from-[#FDF8F0] to-white border border-[#2d2d2d]/5 hover:border-[#4c020f]/20 transition-all duration-300 h-32">
+                <div className="flex flex-col items-center justify-center p-6 rounded-2xl bg-gradient-to-br from-[#FDF8F0] to-[#F5EFE0] border border-[#2d2d2d]/10 hover:border-[#D4AF37]/40 transition-all duration-300 h-32">
                   {/* Logo placeholder */}
-                  <div className="text-3xl font-bold text-[#2d2d2d]/20 group-hover:text-[#4c020f]/40 transition-colors duration-300">
+                  <div className="text-3xl font-bold text-[#4c020f]/30 group-hover:text-[#4c020f]/60 transition-colors duration-300">
                     {partner.logo}
                   </div>
                   
@@ -181,7 +181,7 @@ export default function PartnersSection() {
               onClick={handlePrevious}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
-              className="w-12 h-12 rounded-full bg-white border-2 border-[#2d2d2d]/10 hover:border-[#4c020f]/30 flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-md"
+              className="w-12 h-12 rounded-full bg-[#FDF8F0] border-2 border-[#D4AF37]/30 hover:border-[#D4AF37]/60 flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-md"
               aria-label="Previous partners"
             >
               <svg
@@ -189,7 +189,7 @@ export default function PartnersSection() {
                 height="20"
                 viewBox="0 0 20 20"
                 fill="none"
-                className="text-[#2d2d2d]"
+                className="text-[#4c020f]"
               >
                 <path
                   d="M12 16L6 10L12 4"
@@ -214,7 +214,7 @@ export default function PartnersSection() {
                     animate={{
                       width: currentIndex === index ? 32 : 8,
                       backgroundColor:
-                        currentIndex === index ? '#4c020f' : '#2d2d2d40',
+                        currentIndex === index ? '#D4AF37' : '#FDF8F080',
                     }}
                     transition={{ duration: 0.3 }}
                     className="h-2 rounded-full"
@@ -227,7 +227,7 @@ export default function PartnersSection() {
               onClick={handleNext}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
-              className="w-12 h-12 rounded-full bg-white border-2 border-[#2d2d2d]/10 hover:border-[#4c020f]/30 flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-md"
+              className="w-12 h-12 rounded-full bg-[#FDF8F0] border-2 border-[#D4AF37]/30 hover:border-[#D4AF37]/60 flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-md"
               aria-label="Next partners"
             >
               <svg
@@ -235,7 +235,7 @@ export default function PartnersSection() {
                 height="20"
                 viewBox="0 0 20 20"
                 fill="none"
-                className="text-[#2d2d2d]"
+                className="text-[#4c020f]"
               >
                 <path
                   d="M8 4L14 10L8 16"
@@ -258,37 +258,37 @@ export default function PartnersSection() {
           className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8"
         >
           <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-[#4c020f] mb-2">
+            <div className="text-3xl md:text-4xl font-bold text-[#D4AF37] mb-2">
               300+
             </div>
-            <div className="text-sm text-[#2d2d2d]/70">
+            <div className="text-sm text-white/80">
               Artists Collaborated
             </div>
           </div>
           
           <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-[#4c020f] mb-2">
+            <div className="text-3xl md:text-4xl font-bold text-[#D4AF37] mb-2">
               65+
             </div>
-            <div className="text-sm text-[#2d2d2d]/70">
+            <div className="text-sm text-white/80">
               Countries Represented
             </div>
           </div>
           
           <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-[#4c020f] mb-2">
+            <div className="text-3xl md:text-4xl font-bold text-[#D4AF37] mb-2">
               50+
             </div>
-            <div className="text-sm text-[#2d2d2d]/70">
+            <div className="text-sm text-white/80">
               Major Events
             </div>
           </div>
           
           <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-[#4c020f] mb-2">
+            <div className="text-3xl md:text-4xl font-bold text-[#D4AF37] mb-2">
               15+
             </div>
-            <div className="text-sm text-[#2d2d2d]/70">
+            <div className="text-sm text-white/80">
               Years of Excellence
             </div>
           </div>

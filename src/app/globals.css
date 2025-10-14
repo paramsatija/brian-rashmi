@@ -24,4 +24,27 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-outfit), 'Lora', Georgia, serif;
 }
 
+/* Vertical writing mode for carousel cards */
+.writing-mode-vertical-rl {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
 
+/* Custom scrollbar for carousel */
+.carousel-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.carousel-container::-webkit-scrollbar-track {
+  background: rgba(76, 2, 15, 0.1);
+  border-radius: 4px;
+}
+
+.carousel-container::-webkit-scrollbar-thumb {
+  background: rgba(76, 2, 15, 0.3);
+  border-radius: 4px;
+}
+
+.carousel-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(76, 2, 15, 0.5);
+}

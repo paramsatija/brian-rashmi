@@ -12,11 +12,11 @@ export default function Home() {
     <main>
       <Navbar />
       <HeroSection />
-      <QuickIntroduction />
       <FeaturedCarousel />
+
+      <QuickIntroduction />
       <PartnersSection />
       <ArtistShowcase />
-      <CommunityCTA />
       <Footer />
     </main>
   );

@@ -39,7 +39,7 @@ export default function Philosophy() {
   const isInView = useInView(containerRef, { once: false, margin: "-100px" });
 
   return (
-    <section className="relative py-16 sm:py-20 md:py-24 bg-white overflow-hidden">
+    <section className="relative py-16 sm:py-20 md:py-24 bg-[#FDF8F0] overflow-hidden">
       {/* Floating Icon Badges */}
       <motion.div
         className="absolute top-[15%] right-[12%] text-5xl z-10"
@@ -147,13 +147,13 @@ export default function Philosophy() {
               transition={{ duration: 0.6, delay: index * 0.15, type: "spring" }}
             >
               <motion.div
-                className="relative bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden"
+                className="relative bg-[#4c020f] rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden"
                 whileHover={{ y: -10, scale: 1.02 }}
                 transition={{ duration: 0.3 }}
               >
                 {/* Subtle gradient background */}
                 <motion.div
-                  className="absolute inset-0 bg-gradient-to-br from-blue-50/40 to-purple-50/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  className="absolute inset-0 bg-gradient-to-br from-white/5 to-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                 />
 
                 <div className="relative z-10">
@@ -170,19 +170,19 @@ export default function Philosophy() {
 
                   {/* Title */}
                   <h3
-                    className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 mb-3 sm:mb-4"
+                    className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3 sm:mb-4"
                     
                   >
                     {point.title}
                   </h3>
 
                   {/* Description */}
-                  <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                  <p className="text-sm sm:text-base text-white/80 leading-relaxed">
                     {point.description}
                   </p>
 
                   {/* Decorative Corner Element */}
-                  <div className="absolute top-4 right-4 w-8 h-8 sm:w-10 sm:h-10 border-2 border-gray-300 rounded-full opacity-20 group-hover:opacity-50 transition-opacity group-hover:scale-110 duration-300" />
+                  <div className="absolute top-4 right-4 w-8 h-8 sm:w-10 sm:h-10 border-2 border-white/20 rounded-full opacity-20 group-hover:opacity-50 transition-opacity group-hover:scale-110 duration-300" />
                 </div>
               </motion.div>
             </motion.div>

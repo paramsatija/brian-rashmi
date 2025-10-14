@@ -2,16 +2,17 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 const projects = [
   {
     id: "royal-projects",
-    title: "Royal Commission",
+    title: "Royal Commission for HH Sheikha Moza",
     category: "Royal Projects",
     year: "2019",
-    description: "Custom Abbaya design for HH Sheikha Moza bint Nasser",
-    image: "👑",
+    description: "Custom Abbaya design for Her Highness Sheikha Moza bint Nasser for Qatar Sports Day 2019",
+    image: "/images/feature-photo-2.jpg",
     color: "from-slate-600 to-slate-700",
     tags: ["Royal", "Design", "Custom"],
   },
@@ -19,392 +20,312 @@ const projects = [
     id: "qiaf-2023",
     title: "Qatar International Art Festival",
     category: "Event Direction",
-    year: "2018-2023",
-    description: "Founded and organized Qatar's largest international art event",
-    image: "🎪",
+    year: "2018-2025",
+    description: "Founded and organized Qatar's largest international art event bringing together 300+ artists from 65+ countries",
+    image: "/images/qiaf2019/qiaf-2019.jpg",
     color: "from-blue-400 to-blue-500",
     tags: ["Curator", "Event", "Festival"],
   },
   {
     id: "silk-paintings",
-    title: "Designer Silk Collection",
+    title: "Designer Silk & Pashmina Collection",
     category: "Design",
     year: "2015-Present",
-    description: "Luxury silk paintings and designer scarves collection",
-    image: "🎨",
+    description: "Luxury silk paintings and designer scarves collection appreciated worldwide",
+    image: "/images/feature-photo-4.jpg",
     color: "from-purple-400 to-purple-500",
     tags: ["Design", "Textile", "Luxury"],
   },
   {
-    id: "pashmina-art",
-    title: "Pashmina Heritage",
-    category: "Design",
-    year: "2016-Present",
-    description: "Hand-crafted Kashmiri pashmina with contemporary designs",
-    image: "🧵",
+    id: "space-science",
+    title: "Katara Space Science Program",
+    category: "Education",
+    year: "2024",
+    description: "Educational initiative for youth development in space science and technology",
+    image: "/images/Katara Space Science Program/3rd Edition of KSSP 23 aug 2024.jpg",
     color: "from-teal-400 to-teal-500",
-    tags: ["Design", "Heritage", "Craft"],
+    tags: ["Education", "Science", "Youth"],
   },
   {
-    id: "art-exhibitions",
-    title: "International Exhibitions",
-    category: "Curator",
-    year: "2015-2023",
-    description: "Curated art exhibitions across Middle East and Asia",
-    image: "🖼️",
+    id: "maps-international",
+    title: "MAPS International WLL",
+    category: "Business",
+    year: "2005-Present",
+    description: "Entrepreneurial venture and business leadership driving innovation and excellence",
+    image: "/images/maps-logo.jpg",
     color: "from-amber-400 to-amber-500",
-    tags: ["Curator", "Exhibition", "Gallery"],
+    tags: ["Business", "Leadership", "Innovation"],
   },
   {
-    id: "cultural-projects",
-    title: "Cultural Exchange Programs",
-    category: "Curator",
-    year: "2017-Present",
-    description: "Bridging cultures through art and design initiatives",
-    image: "🌍",
-    color: "from-sky-400 to-sky-500",
-    tags: ["Curator", "Cultural", "Education"],
-  },
-  {
-    id: "royal-gallery",
-    title: "Royal Gallery Collection",
-    category: "Royal Projects",
-    year: "2020",
-    description: "Exclusive artwork collection for royal establishments",
-    image: "🏛️",
-    color: "from-gray-600 to-gray-700",
-    tags: ["Royal", "Gallery", "Exclusive"],
-  },
-  {
-    id: "fashion-design",
-    title: "Contemporary Fashion",
-    category: "Design",
-    year: "2018-Present",
-    description: "Modern fusion designs blending Eastern and Western aesthetics",
-    image: "👗",
-    color: "from-rose-400 to-rose-500",
-    tags: ["Design", "Fashion", "Contemporary"],
-  },
-  {
-    id: "art-education",
-    title: "Art Education Workshops",
-    category: "Event Direction",
-    year: "2010-Present",
-    description: "Educational programs inspiring young artists",
-    image: "✏️",
-    color: "from-orange-400 to-orange-500",
-    tags: ["Education", "Workshop", "Event"],
+    id: "diplomatic-initiatives",
+    title: "Diplomatic Cultural Initiatives",
+    category: "Diplomacy",
+    year: "2020-Present",
+    description: "Building bridges through art and culture with international diplomatic missions",
+    image: "/images/diplomatic-meetings/H. E. Vipul. Ambassador of India to Qatar.jpg",
+    color: "from-green-400 to-green-500",
+    tags: ["Diplomacy", "Culture", "International"],
   },
 ];
 
-const categories = ["All", "Royal Projects", "Design", "Curator", "Event Direction"];
+const categories = ["All", "Royal Projects", "Design", "Education", "Business", "Event Direction", "Diplomacy"];
 
 export default function PortfolioGallery() {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: false, margin: "-100px" });
   const [activeCategory, setActiveCategory] = useState("All");
-  const [cardSpacing, setCardSpacing] = useState(180);
+  const [selectedProject, setSelectedProject] = useState<string | null>(null);
 
   const filteredProjects = activeCategory === "All" 
     ? projects 
     : projects.filter(project => project.category === activeCategory);
 
-  useEffect(() => {
-    // Handle responsive card spacing
-    const updateSpacing = () => {
-      if (window.innerWidth < 640) {
-        setCardSpacing(90); // Mobile
-      } else if (window.innerWidth < 768) {
-        setCardSpacing(120); // Tablet
-      } else if (window.innerWidth < 1024) {
-        setCardSpacing(150); // Medium
-      } else {
-        setCardSpacing(180); // Desktop
-      }
-    };
-
-    updateSpacing();
-    window.addEventListener('resize', updateSpacing);
-    return () => window.removeEventListener('resize', updateSpacing);
-  }, []);
-
   return (
-    <section className="relative py-16 sm:py-20 md:py-24 bg-[#FDF8F0] overflow-hidden">
-      {/* Decorative Background */}
-      <motion.div
-        className="absolute top-20 right-10 w-24 h-24 opacity-5"
-        animate={{ rotate: 360, scale: [1, 1.1, 1] }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-      >
-        <svg viewBox="0 0 100 100" className="w-full h-full text-gray-400">
-          <rect x="10" y="10" width="30" height="40" fill="none" stroke="currentColor" strokeWidth="2" />
-          <rect x="45" y="10" width="30" height="40" fill="none" stroke="currentColor" strokeWidth="2" />
-          <rect x="10" y="55" width="30" height="35" fill="none" stroke="currentColor" strokeWidth="2" />
-          <rect x="45" y="55" width="30" height="35" fill="none" stroke="currentColor" strokeWidth="2" />
-        </svg>
-      </motion.div>
-
-      <motion.div
-        className="absolute bottom-20 left-10 w-20 h-20 opacity-5"
-        animate={{ rotate: -360, y: [-10, 10, -10] }}
-        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-      >
-        <svg viewBox="0 0 100 100" className="w-full h-full text-blue-400">
-          <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="5 5" />
-          <circle cx="50" cy="50" r="25" fill="none" stroke="currentColor" strokeWidth="2" />
-        </svg>
-      </motion.div>
-
-      <div className="container mx-auto px-4 sm:px-6 md:px-8" ref={containerRef}>
-        {/* Section Header */}
-        <motion.div
-          className="text-center mb-12 sm:mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <motion.h2
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-[#4c020f] mb-4 sm:mb-6"
-      
-          >
-            Portfolio
-          </motion.h2>
-          <motion.div
-            className="w-20 sm:w-24 h-1 bg-gradient-to-r from-[#4c020f] via-[#D4AF37] to-[#4c020f] mx-auto mb-4 sm:mb-6"
-            initial={{ width: 0 }}
-            animate={isInView ? { width: "6rem" } : {}}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          />
-          <p className="text-base sm:text-lg text-[#2d2d2d] max-w-3xl mx-auto">
-            Explore a diverse collection of projects spanning royal commissions, design, curation, and cultural events.
-          </p>
-        </motion.div>
-
-        {/* Filter Buttons */}
-        <motion.div
-          className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-12 sm:mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          {categories.map((category, index) => (
-            <motion.button
-              key={category}
-              onClick={() => setActiveCategory(category)}
-              className={`px-4 py-2 sm:px-6 sm:py-3 rounded-full font-semibold text-sm sm:text-base transition-all ${
-                activeCategory === category
-                  ? "bg-[#4c020f] text-white shadow-lg"
-                  : "bg-white text-[#4c020f] hover:bg-[#4c020f]/10 shadow"
-              }`}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.4, delay: 0.5 + index * 0.1 }}
+  
+    <section ref={containerRef} className="relative overflow-hidden">
+      {/* Hero Section with Filters */}
+      <div className="relative py-16 sm:py-20 md:py-24 bg-[#FDF8F0]">
+        <div className="container mx-auto px-4 sm:px-6 md:px-8">
+          {/* Header */}
+          <motion.div className="text-center mb-16 sm:mb-20 max-w-5xl mx-auto">
+            <motion.div
+              className="mb-6"
+              initial={{ opacity: 0 }}
+              animate={isInView ? { opacity: 1 } : {}}
+              transition={{ duration: 0.8, delay: 0.2 }}
             >
-              {category}
-            </motion.button>
-          ))}
-        </motion.div>
+              <span className="text-sm font-medium tracking-[0.2em] text-[#4c020f]/70 uppercase">
+                Portfolio Overview
+              </span>
+            </motion.div>
 
-        {/* Featured Projects Fan Display */}
-        {activeCategory === "All" && (
-          <div className="relative h-[400px] sm:h-[500px] md:h-[600px] flex items-center justify-center mb-16 sm:mb-20">
-            <div className="relative w-full max-w-6xl">
-              {filteredProjects.slice(0, 5).map((project, index) => {
-                const totalCards = 5;
-                const middleIndex = (totalCards - 1) / 2;
-                const offset = index - middleIndex;
-                
-                // Calculate rotation and position for fan effect
-                const rotation = offset * 8;
-                const translateX = offset * cardSpacing;
-                const translateY = Math.abs(offset) * 25;
-                const scale = 1 - Math.abs(offset) * 0.05;
-                const zIndex = totalCards - Math.abs(offset);
-
-                return (
-                  <Link key={project.id} href={`/portfolio/${project.id}`}>
-                    <motion.div
-                      className="absolute left-1/2 top-1/2 w-[180px] h-[260px] sm:w-[220px] sm:h-[300px] md:w-[260px] md:h-[360px] rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden cursor-pointer"
-                      style={{
-                        zIndex,
-                        originX: 0.5,
-                        originY: 1,
-                      }}
-                      initial={{
-                        x: '-50%',
-                        y: '-50%',
-                        rotate: 0,
-                        scale: 0.8,
-                        opacity: 0,
-                      }}
-                      animate={{
-                        x: `calc(-50% + ${translateX}px)`,
-                        y: `calc(-50% + ${translateY}px)`,
-                        rotate: rotation,
-                        scale: scale,
-                        opacity: 1,
-                      }}
-                      whileHover={{
-                        scale: 1.15,
-                        rotate: 0,
-                        y: '-60%',
-                        zIndex: 100,
-                        transition: { duration: 0.3 },
-                      }}
-                      transition={{
-                        duration: 0.8,
-                        delay: 0.6 + index * 0.1,
-                        ease: [0.43, 0.13, 0.23, 0.96],
-                      }}
-                    >
-                      {/* Card Background */}
-                      <div className={`absolute inset-0 bg-gradient-to-br ${project.color}`} />
-
-                      {/* Content */}
-                      <div className="relative h-full p-4 sm:p-6 flex flex-col justify-between text-white">
-                        <div>
-                          {/* Icon */}
-                          <motion.div
-                            className="text-4xl sm:text-5xl md:text-6xl mb-3"
-                            whileHover={{ scale: 1.1, rotate: 5 }}
-                            transition={{ duration: 0.3 }}
-                          >
-                            {project.image}
-                          </motion.div>
-                          
-                          {/* Category Badge */}
-                          <span className="inline-block bg-white/20 backdrop-blur-sm px-2 py-1 rounded-full text-[10px] sm:text-xs font-semibold mb-2">
-                            {project.category}
-                          </span>
-                        </div>
-
-                        {/* Project Info */}
-                        <div>
-                          <h3
-                            className="text-base sm:text-lg md:text-xl font-bold mb-1 sm:mb-2"
-                            
-                          >
-                            {project.title}
-                          </h3>
-                          <p className="text-white/80 text-xs sm:text-sm font-medium">{project.year}</p>
-                        </div>
-                      </div>
-
-                      {/* Subtle gradient overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
-                    </motion.div>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* All Projects Grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          <h3 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-8 text-center" >
-            {activeCategory === "All" ? "All Projects" : `${activeCategory} Projects`}
-          </h3>
-          
-          <motion.div
-            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
-            layout
-          >
-            {filteredProjects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
-                className="group"
+            <motion.h1 className="text-5xl sm:text-6xl md:text-7xl font-light mb-8 tracking-tight leading-none">
+              <motion.span
+                className="text-[#2d2d2d] block mb-2 font-light"
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8, delay: 0.3 }}
               >
-                <Link href={`/portfolio/${project.id}`}>
+                Creative
+              </motion.span>
+              <motion.span
+                className="text-[#4c020f] block font-normal"
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8, delay: 0.4 }}
+              >
+                Portfolio
+              </motion.span>
+            </motion.h1>
+
+            {/* Elegant Divider */}
+            <motion.div
+              className="flex items-center justify-center gap-4 mb-8"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.8, delay: 0.5 }}
+            >
+              <div className="w-16 h-[1px] bg-gradient-to-r from-transparent to-[#4c020f]" />
+              <div className="w-2 h-2 rounded-full bg-[#D4AF37]" />
+              <div className="w-32 h-[1px] bg-gradient-to-r from-[#4c020f] to-[#D4AF37]" />
+              <div className="w-2 h-2 rounded-full bg-[#4c020f]" />
+              <div className="w-16 h-[1px] bg-gradient-to-r from-[#D4AF37] to-transparent" />
+            </motion.div>
+
+            <motion.p
+              className="text-lg text-[#2d2d2d]/80 max-w-3xl mx-auto leading-relaxed font-light"
+              initial={{ opacity: 0 }}
+              animate={isInView ? { opacity: 1 } : {}}
+              transition={{ duration: 0.8, delay: 0.6 }}
+            >
+              Explore a comprehensive collection of creative projects, business ventures, and cultural initiatives
+            </motion.p>
+          </motion.div>
+
+          {/* Filter Navigation */}
+          <motion.div 
+            className="flex flex-wrap justify-center gap-4 mb-12"
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.7 }}
+          >
+            {categories.map((category) => (
+              <motion.button
+                key={category}
+                onClick={() => setActiveCategory(category)}
+                className={`group relative px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 ${
+                  activeCategory === category
+                    ? 'text-[#FDF8F0] bg-[#4c020f]'
+                    : 'text-[#4c020f] bg-transparent border border-[#4c020f]/30 hover:bg-[#4c020f]/10'
+                }`}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <span className="relative z-10">{category}</span>
+                {activeCategory === category && (
                   <motion.div
-                    className="relative h-80 sm:h-96 rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all cursor-pointer bg-white"
-                    whileHover={{ y: -8, scale: 1.02 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    {/* Subtle background gradient */}
-                    <div className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-90`} />
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    />
-
-                    {/* Content */}
-                    <div className="relative h-full p-6 sm:p-8 flex flex-col justify-between text-white">
-                      {/* Icon & Category */}
-                      <div>
-                        <motion.div
-                          className="text-5xl sm:text-6xl mb-4"
-                          whileHover={{ scale: 1.15, rotate: 5 }}
-                          transition={{ duration: 0.3 }}
-                        >
-                          {project.image}
-                        </motion.div>
-                        <span className="inline-block bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-4">
-                          {project.category}
-                        </span>
-                      </div>
-
-                      {/* Project Info */}
-                      <div>
-                        <h3
-                          className="text-xl sm:text-2xl font-bold mb-2"
-                          
-                        >
-                          {project.title}
-                        </h3>
-                        <p className="text-white/90 text-sm sm:text-base mb-3 line-clamp-2">
-                          {project.description}
-                        </p>
-                        <div className="flex items-center justify-between">
-                          <span className="text-white/80 text-sm font-medium">{project.year}</span>
-                          <motion.span
-                            className="text-white opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all"
-                          >
-                            →
-                          </motion.span>
-                        </div>
-                      </div>
-
-                      {/* Tags */}
-                      <div className="absolute top-6 right-6 flex flex-wrap gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                        {project.tags.slice(0, 2).map((tag) => (
-                          <span
-                            key={tag}
-                            className="bg-white/30 backdrop-blur-sm px-2 py-1 rounded text-xs font-medium"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </motion.div>
-                </Link>
-              </motion.div>
+                    className="absolute inset-0 bg-[#4c020f]"
+                    layoutId="activeFilter"
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                  />
+                )}
+              </motion.button>
             ))}
           </motion.div>
-        </motion.div>
+        </div>
+      </div>
 
-        {/* Empty State */}
-        {filteredProjects.length === 0 && (
-          <motion.div
-            className="text-center py-20"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4 }}
-          >
-            <p className="text-xl text-[#2d2d2d]/60">No projects found in this category.</p>
-          </motion.div>
-        )}
+      {/* Projects Carousel Section */}
+      <div className="relative py-16 sm:py-20 md:py-24 bg-[#4c020f]">
+        <div className="container mx-auto px-4 sm:px-6 md:px-8">
+          {/* Katara-style Horizontal Carousel */}
+          <div className="relative mb-20">
+            <div className="overflow-hidden">
+              <motion.div 
+                className="flex gap-4 pb-8"
+                drag="x"
+                dragConstraints={{ left: -((filteredProjects.length - 2) * 200), right: 0 }}
+                dragElastic={0.1}
+                dragTransition={{ bounceStiffness: 600, bounceDamping: 20 }}
+              >
+                {filteredProjects.map((project, index) => (
+                  <motion.div
+                    key={project.id}
+                    className="group relative flex-shrink-0 cursor-pointer"
+                    initial={{ opacity: 0, x: -50 }}
+                    animate={isInView ? { opacity: 1, x: 0 } : {}}
+                    transition={{ duration: 0.6, delay: 0.1 * index }}
+                    onClick={() => setSelectedProject(project.id)}
+                  >
+                    {/* Katara-style Expandable Card - Horizontal */}
+                    <motion.div
+                      className="relative bg-[#FDF8F0]/10 backdrop-blur-sm overflow-hidden transition-all duration-700 group-hover:shadow-2xl group-hover:shadow-[#FDF8F0]/20 h-[400px]"
+                      initial={{ width: "180px" }}
+                      whileHover={{ 
+                        width: "450px",
+                        transition: { duration: 0.7, ease: "easeInOut" }
+                      }}
+                      style={{ width: "180px" }}
+                    >
+                      {/* Project Image */}
+                      <div className="absolute inset-0">
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          fill
+                          className="object-cover transition-all duration-700 group-hover:scale-105"
+                          sizes="450px"
+                        />
+                        
+                        {/* Gradient Overlay */}
+                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#4c020f]/50 to-[#4c020f]/90" />
+                        
+                        {/* Hover Gradient */}
+                        <div className="absolute inset-0 bg-gradient-to-r from-[#4c020f]/95 via-[#4c020f]/70 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700" />
+                      </div>
+
+                      {/* Content Container */}
+                      <div className="relative h-full flex flex-col justify-between p-6">
+                        {/* Collapsed State - Vertical Text */}
+                        <div className="flex flex-col items-center justify-end h-full group-hover:opacity-0 transition-opacity duration-300">
+                          {/* Year Badge */}
+                          <div className="bg-[#D4AF37] text-[#2d2d2d] px-2 py-1 text-xs font-medium tracking-wide shadow-lg mb-4">
+                            {project.year}
+                          </div>
+                          
+                          {/* Vertical Title */}
+                          <div className="writing-mode-vertical-rl transform rotate-180">
+                            <h3 className="text-sm font-light text-[#FDF8F0] whitespace-nowrap">
+                              {project.title}
+                            </h3>
+                          </div>
+                        </div>
+
+                        {/* Expanded State Content */}
+                        <motion.div 
+                          className="absolute inset-6 flex flex-col justify-center opacity-0 group-hover:opacity-100 transition-all duration-700 delay-200"
+                          initial={{ x: -20 }}
+                          whileHover={{ x: 0 }}
+                        >
+                          {/* Category Badge */}
+                          <div className="inline-block self-start bg-[#D4AF37] text-[#2d2d2d] px-3 py-1 text-xs font-medium tracking-widest uppercase shadow-lg mb-3">
+                            {project.category}
+                          </div>
+
+                          {/* Expanded Title */}
+                          <h3 className="text-2xl font-light text-[#FDF8F0] mb-3 leading-tight">
+                            {project.title}
+                          </h3>
+
+                          {/* Year */}
+                          <p className="text-[#D4AF37] font-medium mb-4 text-sm tracking-wide">
+                            {project.year}
+                          </p>
+
+                          {/* Description */}
+                          <p className="text-[#FDF8F0]/90 leading-relaxed font-light text-sm mb-6">
+                            {project.description}
+                          </p>
+
+                          {/* Tags */}
+                          <div className="flex flex-wrap gap-2 mb-6">
+                            {project.tags.map((tag, tagIndex) => (
+                              <span key={tagIndex} className="text-xs bg-[#FDF8F0]/20 text-[#FDF8F0] px-2 py-1 rounded">
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+
+                          {/* Elegant Button */}
+                          <Link href={`/portfolio/${project.id}`}>
+                            <motion.button
+                              className="inline-flex items-center gap-2 text-[#FDF8F0] font-medium text-sm tracking-wide hover:gap-3 transition-all duration-300 bg-[#FDF8F0]/10 hover:bg-[#D4AF37] hover:text-[#2d2d2d] backdrop-blur-sm px-4 py-2 self-start"
+                              whileHover={{ x: 5 }}
+                            >
+                              Explore Project
+                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                              </svg>
+                            </motion.button>
+                          </Link>
+                        </motion.div>
+                      </div>
+
+                      {/* Hover indicator */}
+                      <motion.div
+                        className="absolute left-1/2 bottom-4 transform -translate-x-1/2 text-[#FDF8F0] opacity-70 group-hover:opacity-0 transition-opacity duration-300"
+                        animate={{ y: [0, 5, 0] }}
+                        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                      >
+                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                        </svg>
+                      </motion.div>
+                    </motion.div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </div>
+
+            {/* Scroll Hint */}
+            <motion.div
+              className="text-center mt-4 text-[#FDF8F0]/60 text-sm font-light"
+              initial={{ opacity: 0 }}
+              animate={isInView ? { opacity: 1 } : {}}
+              transition={{ duration: 0.8, delay: 1 }}
+            >
+              <span className="inline-flex items-center gap-2">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                </svg>
+                Drag to explore more projects
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );

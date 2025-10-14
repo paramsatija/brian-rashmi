@@ -399,7 +399,7 @@ export default function FeaturedCarousel() {
             >
               <Link
                 href="#achievements"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#4c020f] rounded-full font-medium hover:bg-[#FDF8F0] transition-colors duration-300 shadow-lg"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-[#FDF8F0] text-[#4c020f] rounded-full font-medium hover:bg-[#E8DFC0] transition-colors duration-300 shadow-lg"
               >
                 Explore
               </Link>
@@ -412,7 +412,7 @@ export default function FeaturedCarousel() {
                 rotate: [-2, 2, -2],
               }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-0 right-0 lg:right-[-50px] bg-white text-[#4c020f] px-6 py-3 rounded-full text-sm font-medium shadow-lg"
+              className="absolute top-0 right-0 lg:right-[-50px] bg-[#FDF8F0] text-[#4c020f] px-6 py-3 rounded-full text-sm font-medium shadow-lg"
             >
               @rashmi
             </motion.div>
@@ -585,7 +585,7 @@ export default function FeaturedCarousel() {
               onClick={() => setCurrentAchievement(index)}
               className="cursor-pointer px-4 py-2 rounded-full text-xs font-medium transition-all duration-300"
               style={{
-                backgroundColor: currentAchievement === index ? achievement.color : 'white',
+                backgroundColor: currentAchievement === index ? achievement.color : '#FDF8F0',
                 color: currentAchievement === index ? 'white' : achievement.color,
                 border: `2px solid ${achievement.color}`,
               }}

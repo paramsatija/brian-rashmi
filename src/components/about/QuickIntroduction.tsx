@@ -70,7 +70,7 @@ export default function QuickIntroduction() {
   return (
     <section
       ref={ref}
-      className="relative py-20 md:py-32 bg-white overflow-hidden"
+      className="relative py-20 md:py-32 bg-[#FDF8F0] overflow-hidden"
     >
       {/* Background decorative elements */}
       <motion.div

@@ -88,7 +88,7 @@ export default function AnimatedImageGallery() {
   }, []);
 
   return (
-    <section ref={containerRef} className="relative py-16 sm:py-20 md:py-24 bg-white overflow-hidden">
+    <section ref={containerRef} className="relative py-16 sm:py-20 md:py-24 bg-[#4c020f] overflow-hidden">
       {/* Floating Username Badges */}
       {floatingBadges.map((badge, index) => (
         <motion.div
@@ -137,7 +137,7 @@ export default function AnimatedImageGallery() {
         <motion.div className="text-center mb-12 sm:mb-16 max-w-4xl mx-auto">
           <motion.h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6">
             <motion.span
-              className="inline-block text-gray-900 mr-3 sm:mr-4"
+              className="inline-block text-white mr-3 sm:mr-4"
               initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.2 }}
@@ -145,7 +145,7 @@ export default function AnimatedImageGallery() {
               A
             </motion.span>
             <motion.span
-              className="inline-block text-gray-900 mr-3 sm:mr-4"
+              className="inline-block text-white mr-3 sm:mr-4"
               initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.3 }}
@@ -153,7 +153,7 @@ export default function AnimatedImageGallery() {
               Journey
             </motion.span>
             <motion.span
-              className="inline-block text-gray-900 mr-3 sm:mr-4"
+              className="inline-block text-white mr-3 sm:mr-4"
               initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.4 }}
@@ -161,7 +161,7 @@ export default function AnimatedImageGallery() {
               Through
             </motion.span>
             <motion.span
-              className="inline-block text-[#4c020f]"
+              className="inline-block text-[#D4AF37]"
               initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.5 }}
@@ -170,7 +170,7 @@ export default function AnimatedImageGallery() {
             </motion.span>
           </motion.h2>
           <motion.p
-            className="text-base sm:text-lg text-gray-600"
+            className="text-base sm:text-lg text-white/80"
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
             transition={{ duration: 0.6, delay: 0.8 }}

@@ -275,7 +275,7 @@ export default function HeroSection() {
 
             <div className="container mx-auto max-w-6xl">
                 {/* Centered Text Content */}
-                <div className="text-center mb-4">
+                <div className="text-center mb-2">
                     <motion.h1
                         className="text-5xl md:text-4xl 2xl:text-7xl  mb-4 leading-tight"
                         initial={{ opacity: 0, y: 30 }}
@@ -292,7 +292,51 @@ export default function HeroSection() {
                         >
                             {roles[currentRoleIndex]}
                         </motion.span>
-                        <span className="block text-[#2d2d2d] mt-2 font-bold">Rashmi Agarwal</span>
+                        <motion.span 
+                            className="block text-[#2d2d2d] mt-2 font-bold text-9xl"
+                            initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                            animate={{ 
+                                opacity: 1, 
+                                scale: 1, 
+                                y: 0,
+                            }}
+                            transition={{ 
+                                duration: 0.8,
+                                delay: 0.2,
+                                ease: [0.43, 0.13, 0.23, 0.96]
+                            }}
+                        >
+                            {/* Animate each letter */}
+                            {'Rashmi Agarwal'.split('').map((letter, index) => (
+                                <motion.span
+                                    key={index}
+                                    className="inline-block"
+                                    initial={{ opacity: 0, y: 50, rotateX: 90 }}
+                                    animate={{ 
+                                        opacity: 1, 
+                                        y: 0,
+                                        rotateX: 0,
+                                    }}
+                                    transition={{
+                                        duration: 0.6,
+                                        delay: 0.3 + (index * 0.03),
+                                        ease: [0.43, 0.13, 0.23, 0.96]
+                                    }}
+                                    whileHover={{
+                                        scale: 1.2,
+                                        color: '#4c020f',
+                                        textShadow: '0 0 8px rgba(212, 175, 55, 0.5)',
+                                        transition: { duration: 0.2 }
+                                    }}
+                                    style={{
+                                        display: letter === ' ' ? 'inline' : 'inline-block',
+                                        marginRight: letter === ' ' ? '0.3em' : '0',
+                                    }}
+                                >
+                                    {letter === ' ' ? '\u00A0' : letter}
+                                </motion.span>
+                            ))}
+                        </motion.span>
                     </motion.h1>
 
                     <motion.p
