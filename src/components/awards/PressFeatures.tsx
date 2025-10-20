@@ -13,7 +13,7 @@ const pressFeatures = [
     year: "2024",
     description: "Exclusive feature on entrepreneurial journey and artistic excellence",
     category: "Magazine Feature",
-    bgGradient: "from-[#4c020f] to-[#D4AF37]",
+    bgGradient: "from-[#301822] to-[#db2579]",
   },
 ];
 
@@ -22,7 +22,7 @@ export default function PressFeatures() {
   const isInView = useInView(containerRef, { once: false, margin: "-100px" });
 
   return (
-    <section ref={containerRef} className="relative py-16 sm:py-20 md:py-24 bg-[#4c020f] overflow-hidden">
+    <section ref={containerRef} className="relative py-16 sm:py-20 md:py-24 bg-[#301822] overflow-hidden">
       {/* Floating Press Icons */}
       <motion.div
         className="absolute top-[18%] right-[10%] text-5xl z-10 hidden md:block"
@@ -87,7 +87,7 @@ export default function PressFeatures() {
             animate={isInView ? { opacity: 1 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <span className="text-sm font-medium tracking-[0.2em] text-[#D4AF37] uppercase">
+            <span className="text-sm font-medium tracking-[0.2em] text-[#db2579] uppercase">
               Media Coverage
             </span>
           </motion.div>
@@ -95,7 +95,7 @@ export default function PressFeatures() {
           {/* Main Title */}
           <motion.h2 className="text-5xl sm:text-6xl md:text-7xl font-light mb-8 tracking-tight leading-none">
             <motion.span
-              className="text-[#FDF8F0] block mb-2 font-light"
+              className="text-[#fae6e6] block mb-2 font-light"
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.3 }}
@@ -103,7 +103,7 @@ export default function PressFeatures() {
               Press &
             </motion.span>
             <motion.span
-              className="text-[#D4AF37] block font-normal"
+              className="text-[#db2579] block font-normal"
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.4 }}
@@ -119,16 +119,16 @@ export default function PressFeatures() {
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.8, delay: 0.5 }}
           >
-            <div className="w-16 h-[1px] bg-gradient-to-r from-transparent to-[#FDF8F0]" />
-            <div className="w-2 h-2 rounded-full bg-[#D4AF37]" />
-            <div className="w-32 h-[1px] bg-gradient-to-r from-[#FDF8F0] to-[#D4AF37]" />
-            <div className="w-2 h-2 rounded-full bg-[#FDF8F0]" />
-            <div className="w-16 h-[1px] bg-gradient-to-r from-[#D4AF37] to-transparent" />
+            <div className="w-16 h-[1px] bg-gradient-to-r from-transparent to-[#fae6e6]" />
+            <div className="w-2 h-2 rounded-full bg-[#db2579]" />
+            <div className="w-32 h-[1px] bg-gradient-to-r from-[#fae6e6] to-[#db2579]" />
+            <div className="w-2 h-2 rounded-full bg-[#fae6e6]" />
+            <div className="w-16 h-[1px] bg-gradient-to-r from-[#db2579] to-transparent" />
           </motion.div>
 
           {/* Description */}
           <motion.p
-            className="text-lg text-[#FDF8F0]/80 max-w-3xl mx-auto leading-relaxed font-light"
+            className="text-lg text-[#fae6e6]/80 max-w-3xl mx-auto leading-relaxed font-light"
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
             transition={{ duration: 0.8, delay: 0.6 }}
@@ -148,7 +148,7 @@ export default function PressFeatures() {
               transition={{ duration: 0.6, delay: 0.1 * index }}
             >
               {/* Katara-style Card Container */}
-              <div className="relative bg-[#FDF8F0] overflow-hidden transition-all duration-700 group-hover:shadow-2xl group-hover:shadow-[#FDF8F0]/20">
+              <div className="relative bg-[#fae6e6] overflow-hidden transition-all duration-700 group-hover:shadow-2xl group-hover:shadow-[#fae6e6]/20">
                 {/* Press Image */}
                 <div className="relative h-64 sm:h-80 overflow-hidden">
                   <Image
@@ -160,24 +160,24 @@ export default function PressFeatures() {
                   />
                   
                   {/* Elegant Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#4c020f]/90 via-[#4c020f]/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#301822]/90 via-[#301822]/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700" />
                   
                   {/* Year Badge */}
-                  <div className="absolute top-4 right-4 bg-[#4c020f] text-[#FDF8F0] px-3 py-1.5 text-sm font-medium tracking-wide shadow-lg">
+                  <div className="absolute top-4 right-4 bg-[#301822] text-[#fae6e6] px-3 py-1.5 text-sm font-medium tracking-wide shadow-lg">
                     {press.year}
                   </div>
                   
                   {/* Category Badge */}
-                  <div className="absolute top-4 left-4 bg-[#D4AF37] text-[#2d2d2d] px-3 py-1.5 text-xs font-medium tracking-widest uppercase shadow-lg">
+                  <div className="absolute top-4 left-4 bg-[#db2579] text-[#2d2d2d] px-3 py-1.5 text-xs font-medium tracking-widest uppercase shadow-lg">
                     {press.category}
                   </div>
 
                   {/* Hover Read Icon */}
                   <motion.div
-                    className="absolute bottom-4 right-4 w-12 h-12 bg-[#FDF8F0]/90 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 shadow-lg"
+                    className="absolute bottom-4 right-4 w-12 h-12 bg-[#fae6e6]/90 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 shadow-lg"
                     whileHover={{ scale: 1.1, rotate: 15 }}
                   >
-                    <svg className="w-5 h-5 text-[#4c020f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-[#301822]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                     </svg>
                   </motion.div>
@@ -191,12 +191,12 @@ export default function PressFeatures() {
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-xl sm:text-2xl font-light text-[#2d2d2d] mb-3 leading-tight group-hover:text-[#4c020f] transition-colors duration-500">
+                  <h3 className="text-xl sm:text-2xl font-light text-[#2d2d2d] mb-3 leading-tight group-hover:text-[#301822] transition-colors duration-500">
                     {press.title}
                   </h3>
 
                   {/* Publication */}
-                  <p className="text-[#4c020f] font-medium mb-4 tracking-wide text-sm">
+                  <p className="text-[#301822] font-medium mb-4 tracking-wide text-sm">
                     {press.publication}
                   </p>
 
@@ -207,7 +207,7 @@ export default function PressFeatures() {
 
                   {/* Elegant Button */}
                   <motion.button
-                    className="inline-flex items-center gap-2 text-[#4c020f] font-medium text-sm tracking-wide hover:gap-3 transition-all duration-300 group-hover:text-[#D4AF37]"
+                    className="inline-flex items-center gap-2 text-[#301822] font-medium text-sm tracking-wide hover:gap-3 transition-all duration-300 group-hover:text-[#db2579]"
                     whileHover={{ x: 5 }}
                   >
                     Read Article
@@ -230,7 +230,7 @@ export default function PressFeatures() {
           transition={{ duration: 0.8, delay: 0.8 }}
         >
           <motion.div 
-            className="relative bg-gradient-to-br from-[#D4AF37] via-[#C4A035] to-[#B39130] p-8 sm:p-10 md:p-12 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden"
+            className="relative bg-gradient-to-br from-[#db2579] via-[#C4A035] to-[#B39130] p-8 sm:p-10 md:p-12 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden"
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.3 }}
           >
@@ -246,7 +246,7 @@ export default function PressFeatures() {
             />
 
             <motion.p 
-              className="text-lg sm:text-xl md:text-2xl text-[#4c020f] font-medium leading-relaxed relative z-10"
+              className="text-lg sm:text-xl md:text-2xl text-[#301822] font-medium leading-relaxed relative z-10"
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ duration: 0.8, delay: 1 }}
@@ -255,7 +255,7 @@ export default function PressFeatures() {
             </motion.p>
 
             <motion.div
-              className="mt-6 text-[#4c020f]/70 text-sm font-medium"
+              className="mt-6 text-[#301822]/70 text-sm font-medium"
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ duration: 0.8, delay: 1.2 }}
@@ -271,7 +271,7 @@ export default function PressFeatures() {
         {[...Array(12)].map((_, i) => (
           <motion.div
             key={`dot-${i}`}
-            className="absolute w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[#4c020f]/20"
+            className="absolute w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[#301822]/20"
             style={{
               top: `${Math.random() * 80 + 10}%`,
               left: `${Math.random() * 90 + 5}%`,

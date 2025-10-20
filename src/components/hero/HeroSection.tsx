@@ -4,68 +4,93 @@ import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import { usePageTransition } from '@/components/transitions/PageTransitionProvider';
 
+/**
+ * HeroSection Component
+ * 
+ * Main landing section featuring:
+ * - Animated role rotation (Artist, Entrepreneur, Designer, Producer)
+ * - Fanned artwork cards with interactive hover effects
+ * - Decorative animated background elements (butterflies, sparkles, doodles)
+ * - Responsive layout adapting to mobile/tablet/desktop
+ * 
+ * Performance Note: Multiple SVG animations run simultaneously for visual richness
+ */
+
+// Configuration for the fanned artwork cards displayed in hero
+// Now featuring prestigious awards and recognition
 const artworkCards = [
     {
         id: 1,
-        title: 'QIAF 2023',
-        image: '/images/rashmi-speaking.jpg',
-        bgColor: '#C41E3A',
-        artist: 'Qatar International Art Festival',
+        title: 'ICSME 2024',
+        image: '/images/awards-features-recognition/Award%20at%20the%20International%20Conference%20on%20SMEs%20(ICSME)%202024.jpg',
+        bgColor: '#301822',
+        artist: 'International Recognition',
     },
     {
         id: 2,
-        title: 'Royal Commission',
-        image: '/images/early-career.jpg',
-        bgColor: '#9B59B6',
-        artist: 'HH Sheikha Moza Abbaya',
+        title: 'Global Business Awards',
+        image: '/images/awards-features-recognition/American%20Global%20Business%20Awards%202025.jpg',
+        bgColor: '#2C5F8D',
+        artist: 'American Global Business Awards 2025',
     },
     {
         id: 3,
-        title: 'Silk Paintings',
-        image: '/images/feature-photo-2.jpg',
-        bgColor: '#F39C12',
-        artist: 'Designer Collection',
+        title: 'Featured in HuffMag',
+        image: '/images/awards-features-recognition/Huffmag-feature.jpg',
+        bgColor: '#db2579',
+        artist: 'Media Recognition',
     },
     {
         id: 4,
-        title: 'Qiaf 2019',
-        image: '/images/qiaf-2019.jpg',
-        bgColor: '#FF6B9D',
-        artist: 'Hand-crafted Design',
+        title: 'Top Arab Cultural Leaders',
+        image: '/images/awards-features-recognition/Top%20Arab%20Cultural%20Leaders%202025%20recognition.jpg',
+        bgColor: '#8B4789',
+        artist: 'Cultural Leadership 2025',
     },
     {
         id: 5,
-        title: 'Abstract Works',
-        image: '/images/qiaf2021/qiaf2021-rashmi-live-painting.jpg',
-        bgColor: '#3498DB',
-        artist: 'Contemporary Art',
+        title: 'Women\'s Empowerment',
+        image: '/images/awards-features-recognition/Award%20for%20Global%20Leadership%20in%20Women%E2%80%99s%20Empowerment.jpg',
+        bgColor: '#C41E3A',
+        artist: 'Global Leadership Award',
     },
 ];
 
+// Rotating roles displayed above Rashmi's name
+// Changes every 2 seconds to showcase different aspects of her work
 const roles = ['Artist', 'Entrepreneur', 'Designer', 'Producer'];
 
 export default function HeroSection() {
+    // Track which role is currently displayed (cycles through roles array)
     const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
-    const [cardSpacing, setCardSpacing] = useState(140);
+    
+    // Dynamic spacing between cards based on screen size
+    // Larger screens = more spread out, mobile = tighter grouping
+    const [cardSpacing, setCardSpacing] = useState(190);
+    
     const router = useRouter();
+    const { startTransition } = usePageTransition();
 
+    // Auto-rotate through roles every 2 seconds for dynamic effect
     useEffect(() => {
         const interval = setInterval(() => {
             setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
-        }, 2000);
+        }, 2000); // 2000ms = 2 seconds per role
         return () => clearInterval(interval);
     }, []);
 
+    // Responsive card spacing: adjusts based on viewport width
+    // Ensures cards don't overlap on smaller screens
     useEffect(() => {
-        // Handle responsive card spacing
         const updateSpacing = () => {
             if (window.innerWidth < 640) {
-                setCardSpacing(70); // Mobile
+                setCardSpacing(80); // Mobile (wider spread)
             } else if (window.innerWidth < 768) {
-                setCardSpacing(100); // Tablet
+                setCardSpacing(120); // Tablet (wider spread)
             } else {
-                setCardSpacing(140); // Desktop
+                setCardSpacing(190); // Desktop (even wider spread - Option 1)
             }
         };
 
@@ -75,10 +100,14 @@ export default function HeroSection() {
     }, []);
 
     return (
-        <section className="relative min-h-screen bg-[#FDF8F0] overflow-hidden flex items-center justify-center px-4 py-12 md:py-24">
-            {/* Background decorative elements */}
+        <section className="relative min-h-screen bg-[#fae6e6] overflow-hidden flex items-center justify-center px-4 py-12 md:py-24">
+            {/* 
+                Background Decorative Elements
+                All decorative SVGs use subtle animations and low opacity to add visual interest
+                without distracting from main content. Each element has a unique animation loop.
+            */}
 
-            {/* Star decoration - top right */}
+            {/* Star decoration - top right - rotating with pulsing scale */}
             <motion.div
                 className="absolute top-20 right-20 w-32 h-32 opacity-10"
                 animate={{
@@ -91,7 +120,7 @@ export default function HeroSection() {
                     ease: 'linear',
                 }}
             >
-                <svg viewBox="0 0 100 100" fill="#4c020f">
+                <svg viewBox="0 0 100 100" fill="#301822">
                     <path d="M50 10 L61 35 L88 35 L67 52 L77 77 L50 60 L23 77 L33 52 L12 35 L39 35 Z" />
                 </svg>
             </motion.div>
@@ -109,10 +138,10 @@ export default function HeroSection() {
                     ease: 'easeInOut',
                 }}
             >
-                <svg viewBox="0 0 100 100" fill="none" stroke="#D4AF37" strokeWidth="2">
-                    <path d="M20 80 L35 65 L45 75 L30 90 Z" fill="#D4AF37" opacity="0.5" />
+                <svg viewBox="0 0 100 100" fill="none" stroke="#db2579" strokeWidth="2">
+                    <path d="M20 80 L35 65 L45 75 L30 90 Z" fill="#db2579" opacity="0.5" />
                     <line x1="45" y1="75" x2="80" y2="40" strokeWidth="3" />
-                    <circle cx="80" cy="40" r="8" fill="#4c020f" />
+                    <circle cx="80" cy="40" r="8" fill="#301822" />
                 </svg>
             </motion.div>
 
@@ -182,7 +211,7 @@ export default function HeroSection() {
                     ease: 'linear',
                 }}
             >
-                <svg viewBox="0 0 100 100" fill="none" stroke="#4c020f" strokeWidth="2">
+                <svg viewBox="0 0 100 100" fill="none" stroke="#301822" strokeWidth="2">
                     <circle cx="50" cy="50" r="40" strokeDasharray="5,5" />
                     <circle cx="50" cy="50" r="30" strokeDasharray="3,3" opacity="0.6" />
                 </svg>
@@ -222,8 +251,8 @@ export default function HeroSection() {
             >
                 <svg viewBox="0 0 100 100" fill="none" stroke="#FF6B9D" strokeWidth="2">
                     <line x1="20" y1="80" x2="60" y2="40" strokeWidth="1.5" strokeDasharray="2,2" />
-                    <path d="M60 40 L70 30 L75 35 L65 45 Z" fill="#4c020f" opacity="0.4" />
-                    <circle cx="72.5" cy="32.5" r="1.5" fill="#D4AF37" />
+                    <path d="M60 40 L70 30 L75 35 L65 45 Z" fill="#301822" opacity="0.4" />
+                    <circle cx="72.5" cy="32.5" r="1.5" fill="#db2579" />
                 </svg>
             </motion.div>
 
@@ -247,7 +276,7 @@ export default function HeroSection() {
                     <ellipse cx="50" cy="60" rx="12" ry="20" fill="#FF6B9D" opacity="0.4" transform="rotate(30 50 60)" />
                     <ellipse cx="50" cy="60" rx="12" ry="20" fill="#FF6B9D" opacity="0.4" transform="rotate(90 50 60)" />
                     <ellipse cx="50" cy="60" rx="12" ry="20" fill="#FF6B9D" opacity="0.4" transform="rotate(150 50 60)" />
-                    <circle cx="50" cy="60" r="5" fill="#D4AF37" opacity="0.6" />
+                    <circle cx="50" cy="60" r="5" fill="#db2579" opacity="0.6" />
                 </svg>
             </motion.div>
 
@@ -265,11 +294,11 @@ export default function HeroSection() {
             >
                 <svg width="40" height="60" viewBox="0 0 40 60">
                     <circle cx="10" cy="10" r="3" fill="#F39C12" />
-                    <circle cx="30" cy="10" r="3" fill="#4c020f" />
+                    <circle cx="30" cy="10" r="3" fill="#301822" />
                     <circle cx="20" cy="25" r="3" fill="#9B59B6" />
                     <circle cx="10" cy="40" r="3" fill="#FF6B9D" />
-                    <circle cx="30" cy="40" r="3" fill="#D4AF37" />
-                    <circle cx="20" cy="55" r="3" fill="#4c020f" />
+                    <circle cx="30" cy="40" r="3" fill="#db2579" />
+                    <circle cx="20" cy="55" r="3" fill="#301822" />
                 </svg>
             </motion.div>
 
@@ -284,7 +313,7 @@ export default function HeroSection() {
                     >
                         <motion.span
                             key={currentRoleIndex}
-                            className="block text-[#4c020f]"
+                            className="block text-[#301822]"
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -20 }}
@@ -292,8 +321,8 @@ export default function HeroSection() {
                         >
                             {roles[currentRoleIndex]}
                         </motion.span>
-                        <motion.span 
-                            className="block text-[#2d2d2d] mt-2 font-bold text-9xl"
+                          <motion.span 
+                            className="block text-[#2d2d2d] mt-2 font-bold text-6xl md:text-8xl lg:text-9xl"
                             initial={{ opacity: 0, scale: 0.8, y: 20 }}
                             animate={{ 
                                 opacity: 1, 
@@ -303,10 +332,14 @@ export default function HeroSection() {
                             transition={{ 
                                 duration: 0.8,
                                 delay: 0.2,
-                                ease: [0.43, 0.13, 0.23, 0.96]
+                                ease: [0.43, 0.13, 0.23, 0.96] // Custom cubic-bezier for smooth entrance
                             }}
                         >
-                            {/* Animate each letter */}
+                            {/* 
+                                Letter-by-letter animation for name
+                                Each letter animates in sequence with 0.03s stagger for fluid reveal
+                                Individual letters are hoverable for playful interaction
+                            */}
                             {'Rashmi Agarwal'.split('').map((letter, index) => (
                                 <motion.span
                                     key={index}
@@ -324,7 +357,7 @@ export default function HeroSection() {
                                     }}
                                     whileHover={{
                                         scale: 1.2,
-                                        color: '#4c020f',
+                                        color: '#301822',
                                         textShadow: '0 0 8px rgba(212, 175, 55, 0.5)',
                                         transition: { duration: 0.2 }
                                     }}
@@ -349,23 +382,29 @@ export default function HeroSection() {
                     </motion.p>
 
                     <motion.div
-                        className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8"
+                        className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-2"
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.6 }}
                     >
                         <button
-                            className="px-8 py-3 bg-[#4c020f] text-white rounded-full font-medium hover:bg-[#6d0315] transition-colors duration-300 text-sm"
+                            className="px-8 py-3 bg-[#301822] text-white rounded-full font-medium hover:bg-[#6d0315] transition-colors duration-300 text-sm"
                             onClick={() => {
-                                router.push("/about")
+                                startTransition("About");
+                                setTimeout(() => {
+                                    router.push("/about");
+                                }, 500);
                             }}
                         >
                             Explore My Journey
                         </button>
                         <button
-                            className="px-8 py-3 bg-transparent text-black border-2 border-black rounded-full font-medium hover:bg-[#4c020f] hover:text-white transition-all duration-300 text-sm"
+                            className="px-8 py-3 bg-transparent text-black border-2 border-black rounded-full font-medium hover:bg-[#301822] hover:text-white transition-all duration-300 text-sm"
                             onClick={() => {
-                                router.push("/portfolio")
+                                startTransition("Portfolio");
+                                setTimeout(() => {
+                                    router.push("/portfolio");
+                                }, 500);
                             }}
                         >
                             View Portfolio
@@ -373,25 +412,32 @@ export default function HeroSection() {
                     </motion.div>
                 </div>
 
-                {/* Fanned Out Artwork Cards */}
-                <div className="relative h-[350px] sm:h-[400px] md:h-[500px] flex items-center justify-center">
+                {/* Fanned Out Artwork Cards - Moved up for better composition */}
+                <div className="relative h-[500px] sm:h-[600px] md:h-[700px] flex items-center justify-center -mt-12">
                     <div className="relative w-full max-w-4xl">
                         {artworkCards.map((card, index) => {
                             const totalCards = artworkCards.length;
-                            const middleIndex = (totalCards - 1) / 2;
-                            const offset = index - middleIndex;
+                            const middleIndex = (totalCards - 1) / 2; // Center point of the fan
+                            const offset = index - middleIndex; // Distance from center (-2, -1, 0, 1, 2)
 
-                            // Calculate rotation and position for fan effect
-                            const rotation = offset * 8; // Degrees of rotation
-                            const translateX = offset * cardSpacing; // Responsive horizontal spacing
-                            const translateY = Math.abs(offset) * 20; // Slight vertical curve
-                            const scale = 1 - Math.abs(offset) * 0.05; // Slight scale variation
-                            const zIndex = totalCards - Math.abs(offset); // Center cards on top
+                            /**
+                             * Fan Effect Calculations:
+                             * - rotation: 11° per card from center creates the fan spread
+                             * - translateX: Horizontal spacing (responsive via cardSpacing state)
+                             * - translateY: Cards further from center sit slightly lower (20px per offset)
+                             * - scale: Outer cards slightly smaller (0.05 reduction per offset from center)
+                             * - zIndex: Center cards appear on top of the stack
+                             */
+                            const rotation = offset * 11; // 11° rotation per card from center (wider fan!)
+                            const translateX = offset * cardSpacing; // Horizontal spread (dynamic)
+                            const translateY = Math.abs(offset) * 20; // Vertical curve for depth
+                            const scale = 1 - Math.abs(offset) * 0.05; // Subtle size variation
+                            const zIndex = totalCards - Math.abs(offset); // Stacking order
 
                             return (
                                 <motion.div
                                     key={card.id}
-                                    className="absolute left-1/2 top-1/2 w-[160px] h-[220px] sm:w-[200px] sm:h-[280px] md:w-[240px] md:h-[320px] rounded-2xl shadow-2xl overflow-hidden cursor-pointer"
+                                    className="absolute left-1/2 top-1/2 w-[220px] h-[300px] sm:w-[270px] sm:h-[370px] md:w-[320px] md:h-[440px] rounded-2xl shadow-2xl overflow-hidden cursor-pointer"
                                     style={{
                                         backgroundColor: card.bgColor,
                                         zIndex,
@@ -434,7 +480,7 @@ export default function HeroSection() {
                                                 alt={card.title}
                                                 fill
                                                 className="object-cover"
-                                                sizes="(max-width: 640px) 140px, (max-width: 768px) 180px, 220px"
+                                                sizes="(max-width: 640px) 220px, (max-width: 768px) 270px, 320px"
                                             />
                                             {/* Gradient overlay for text readability */}
                                             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40" />
@@ -450,7 +496,7 @@ export default function HeroSection() {
 
                     {/* Floating tags with portfolio context
           <motion.div
-            className="absolute top-0 left-[15%] bg-[#4c020f] text-white px-4 py-2 rounded-full text-xs font-medium shadow-lg"
+            className="absolute top-0 left-[15%] bg-[#301822] text-white px-4 py-2 rounded-full text-xs font-medium shadow-lg"
             initial={{ opacity: 0, y: 20 }}
             animate={{
               opacity: 1,
@@ -470,7 +516,7 @@ export default function HeroSection() {
           </motion.div> */}
 
                     <motion.div
-                        className="absolute bottom-0 right-[5%] sm:right-[10%] md:right-[15%] bg-[#D4AF37] text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[10px] sm:text-xs font-medium shadow-lg"
+                        className="absolute bottom-0 right-[5%] sm:right-[10%] md:right-[15%] bg-[#db2579] text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[10px] sm:text-xs font-medium shadow-lg"
                         initial={{ opacity: 0, y: -20 }}
                         animate={{
                             opacity: 1,
@@ -510,8 +556,8 @@ export default function HeroSection() {
                     <ellipse cx="50" cy="70" rx="15" ry="20" fill="#FF6B9D" opacity="0.6" />
                     <ellipse cx="30" cy="30" rx="20" ry="25" fill="#9B59B6" opacity="0.5" />
                     <ellipse cx="70" cy="30" rx="20" ry="25" fill="#9B59B6" opacity="0.5" />
-                    <line x1="50" y1="10" x2="50" y2="90" stroke="#4c020f" strokeWidth="3" />
-                    <circle cx="50" cy="50" r="4" fill="#D4AF37" />
+                    <line x1="50" y1="10" x2="50" y2="90" stroke="#301822" strokeWidth="3" />
+                    <circle cx="50" cy="50" r="4" fill="#db2579" />
                 </svg>
             </motion.div>
 
@@ -535,7 +581,7 @@ export default function HeroSection() {
                     <ellipse cx="50" cy="70" rx="12" ry="16" fill="#F39C12" opacity="0.6" />
                     <ellipse cx="32" cy="30" rx="16" ry="20" fill="#3498DB" opacity="0.5" />
                     <ellipse cx="68" cy="30" rx="16" ry="20" fill="#3498DB" opacity="0.5" />
-                    <line x1="50" y1="15" x2="50" y2="85" stroke="#4c020f" strokeWidth="2.5" />
+                    <line x1="50" y1="15" x2="50" y2="85" stroke="#301822" strokeWidth="2.5" />
                 </svg>
             </motion.div>
         </section>

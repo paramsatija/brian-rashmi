@@ -9,28 +9,28 @@ const philosophyPoints = [
     icon: "🧘‍♀️",
     title: "Art as Meditation",
     description: "Creativity and painting represent meditation and are very near to God and Nature. Through art, I find peace and connect with the divine.",
-    gradient: "from-[#4c020f] to-[#D4AF37]",
+    gradient: "from-[#301822] to-[#db2579]",
   },
   {
     id: 2,
     icon: "🌟",
     title: "Overcoming Challenges",
     description: "I believe that difficulties are steppingstones towards something greater. Every challenge is an opportunity for growth and transformation.",
-    gradient: "from-[#D4AF37] to-[#4c020f]",
+    gradient: "from-[#db2579] to-[#301822]",
   },
   {
     id: 3,
     icon: "💫",
     title: "Spreading Joy",
     description: "My distinctive personal style emanates joy and peace. I strive to create art that uplifts and inspires everyone who encounters it.",
-    gradient: "from-[#4c020f] to-[#D4AF37]",
+    gradient: "from-[#301822] to-[#db2579]",
   },
   {
     id: 4,
     icon: "🌍",
     title: "Cultural Bridge",
     description: "Art transcends boundaries and languages. Through my work, I aim to bridge cultures and bring people together in celebration of creativity.",
-    gradient: "from-[#D4AF37] to-[#4c020f]",
+    gradient: "from-[#db2579] to-[#301822]",
   },
 ];
 
@@ -39,7 +39,7 @@ export default function Philosophy() {
   const isInView = useInView(containerRef, { once: false, margin: "-100px" });
 
   return (
-    <section className="relative py-16 sm:py-20 md:py-24 bg-[#FDF8F0] overflow-hidden">
+    <section className="relative py-16 sm:py-20 md:py-24 bg-[#fae6e6] overflow-hidden" style={{ position: 'relative' }}>
       {/* Floating Icon Badges */}
       <motion.div
         className="absolute top-[15%] right-[12%] text-5xl z-10"
@@ -97,10 +97,11 @@ export default function Philosophy() {
           <circle cx="100" cy="100" r="30" fill="none" stroke="currentColor" strokeWidth="1" />
           {[...Array(12)].map((_, i) => {
             const angle = (i * 30 * Math.PI) / 180;
-            const x1 = 100 + 30 * Math.cos(angle);
-            const y1 = 100 + 30 * Math.sin(angle);
-            const x2 = 100 + 90 * Math.cos(angle);
-            const y2 = 100 + 90 * Math.sin(angle);
+            // Round to 2 decimal places to prevent hydration mismatch
+            const x1 = Math.round((100 + 30 * Math.cos(angle)) * 100) / 100;
+            const y1 = Math.round((100 + 30 * Math.sin(angle)) * 100) / 100;
+            const x2 = Math.round((100 + 90 * Math.cos(angle)) * 100) / 100;
+            const y2 = Math.round((100 + 90 * Math.sin(angle)) * 100) / 100;
             return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" strokeWidth="1" />;
           })}
         </svg>
@@ -117,7 +118,7 @@ export default function Philosophy() {
           <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6">
             <span className="text-gray-900">My </span>
             <motion.span
-              className="text-[#4c020f]"
+              className="text-[#301822]"
               initial={{ opacity: 0, x: -20 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.3 }}
@@ -147,7 +148,7 @@ export default function Philosophy() {
               transition={{ duration: 0.6, delay: index * 0.15, type: "spring" }}
             >
               <motion.div
-                className="relative bg-[#4c020f] rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden"
+                className="relative bg-[#301822] rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden"
                 whileHover={{ y: -10, scale: 1.02 }}
                 transition={{ duration: 0.3 }}
               >
@@ -240,6 +241,38 @@ export default function Philosophy() {
               "
             </motion.div>
           </motion.div>
+        </motion.div>
+
+        {/* Personal Statement */}
+        <motion.div
+          className="mt-16 sm:mt-20 md:mt-24 max-w-5xl mx-auto"
+          initial={{ opacity: 0, y: 50 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 1 }}
+        >
+          <div className="bg-white rounded-2xl sm:rounded-3xl p-8 sm:p-10 md:p-12 shadow-2xl border border-[#301822]/10">
+            <h3 className="text-3xl sm:text-4xl font-bold text-[#301822] mb-6 text-center">
+              "I am not bound by <span className="text-[#db2579]">rules</span>"
+            </h3>
+            
+            <div className="space-y-4 text-[#2d2d2d]/80 leading-relaxed">
+              <p>
+                I believe in looking at the world as a sustainable and potential creative ecology. As an art entrepreneur, I have travelled miles while residing in Qatar. <span className="font-semibold text-[#301822]">Art is my first love.</span>
+              </p>
+              
+              <p>
+                As a designer and an artist, I use all kinds of surface design techniques in my work—dyes, paints, block printing, and materials like textile paint, ink, and fusible web. Since childhood, I have been highly engaged in visual art. <span className="italic">Silk painting to me represents meditation and is very near to God and nature.</span>
+              </p>
+              
+              <p>
+                I work on different techniques and different patterns, but all lead to a single common point: <span className="font-semibold text-[#db2579]">ART TO SEE and ART TO FEEL</span>. I believe that art does not exist merely to entertain and gratify; it must edify. It can improve our collective existence by participating in the development of attitudes which can lead eventually to a better society.
+              </p>
+              
+              <p>
+                I analyze every design I make to ensure it is the best it can be. Artists need to have an intuition and eye for design that cannot always be taught. To be a successful artist and designer, fashion has to be one's lifestyle. I have always been motivated by the challenge of meeting a tough deadline.
+              </p>
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

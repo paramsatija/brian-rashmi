@@ -4,6 +4,20 @@ import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
+/**
+ * FeaturedCarousel Component
+ * 
+ * Showcases major achievements in a rotating carousel format:
+ * - Left side: Animated text sequence ("Gateway to artist people")
+ * - Right side: Interactive achievement cards with metrics and details
+ * - Auto-rotates every 5 seconds through 3 key achievements
+ * - Rich decorative background elements for visual interest
+ * 
+ * Design inspired by Apple's product showcase style
+ */
+
+// Featured achievements displayed in the carousel
+// Each achievement has unique color, metric, and call-to-action
 const achievements = [
   {
     id: 1,
@@ -12,7 +26,7 @@ const achievements = [
     metric: '300+',
     metricLabel: 'Artists',
     detail: '65+ Countries',
-    color: '#4c020f',
+    color: '#301822',
     link: '/portfolio/qiaf',
   },
   {
@@ -38,21 +52,28 @@ const achievements = [
 ];
 
 export default function FeaturedCarousel() {
+  // Animation stage controls the sequential text fade effect (0-8 stages, 600ms each)
+  // Creates the "Gateway to artist people" word-by-word animation
   const [animationStage, setAnimationStage] = useState(0);
+  
+  // Currently displayed achievement index (cycles 0-2)
   const [currentAchievement, setCurrentAchievement] = useState(0);
 
+  // Text animation sequence: cycles through 9 stages every 600ms
+  // Stage progression creates fade in/out effect for each word
   useEffect(() => {
     const interval = setInterval(() => {
-      setAnimationStage((prev) => (prev + 1) % 9);
-    }, 600);
+      setAnimationStage((prev) => (prev + 1) % 9); // 9 stages total
+    }, 600); // 600ms per stage
 
     return () => clearInterval(interval);
   }, []);
 
+  // Achievement carousel: auto-rotates every 5 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentAchievement((prev) => (prev + 1) % achievements.length);
-    }, 5000);
+    }, 5000); // 5 seconds per achievement
 
     return () => clearInterval(interval);
   }, []);
@@ -60,10 +81,10 @@ export default function FeaturedCarousel() {
   const currentData = achievements[currentAchievement];
 
   return (
-    <section className="relative h-screen py-12 px-4 md:px-8 bg-[#4c020f] flex items-center justify-center overflow-hidden">
+    <section className="relative h-screen py-12 px-4 md:px-8 bg-[#301822] flex items-center justify-center overflow-hidden">
       {/* Decorative Background Elements */}
-      <div className="absolute top-20 right-20 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 left-20 w-96 h-96 bg-[#4c020f]/5 rounded-full blur-3xl" />
+      <div className="absolute top-20 right-20 w-96 h-96 bg-[#db2579]/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-20 left-20 w-96 h-96 bg-[#301822]/5 rounded-full blur-3xl" />
 
       {/* Star decoration - top right */}
       <motion.div
@@ -78,7 +99,7 @@ export default function FeaturedCarousel() {
           ease: 'linear',
         }}
       >
-        <svg viewBox="0 0 100 100" fill="#D4AF37">
+        <svg viewBox="0 0 100 100" fill="#db2579">
           <path d="M50 10 L61 35 L88 35 L67 52 L77 77 L50 60 L23 77 L33 52 L12 35 L39 35 Z" />
         </svg>
       </motion.div>
@@ -96,8 +117,8 @@ export default function FeaturedCarousel() {
           ease: 'easeInOut',
         }}
       >
-        <svg viewBox="0 0 100 100" fill="none" stroke="#D4AF37" strokeWidth="2">
-          <path d="M20 80 L35 65 L45 75 L30 90 Z" fill="#D4AF37" opacity="0.7" />
+        <svg viewBox="0 0 100 100" fill="none" stroke="#db2579" strokeWidth="2">
+          <path d="M20 80 L35 65 L45 75 L30 90 Z" fill="#db2579" opacity="0.7" />
           <line x1="45" y1="75" x2="80" y2="40" strokeWidth="3" />
           <circle cx="80" cy="40" r="8" fill="#ffffff" />
         </svg>
@@ -214,7 +235,7 @@ export default function FeaturedCarousel() {
           <ellipse cx="50" cy="60" rx="12" ry="20" fill="#FF6B9D" opacity="0.4" transform="rotate(30 50 60)" />
           <ellipse cx="50" cy="60" rx="12" ry="20" fill="#FF6B9D" opacity="0.4" transform="rotate(90 50 60)" />
           <ellipse cx="50" cy="60" rx="12" ry="20" fill="#FF6B9D" opacity="0.4" transform="rotate(150 50 60)" />
-          <circle cx="50" cy="60" r="5" fill="#D4AF37" opacity="0.6" />
+          <circle cx="50" cy="60" r="5" fill="#db2579" opacity="0.6" />
         </svg>
       </motion.div>
 
@@ -232,11 +253,11 @@ export default function FeaturedCarousel() {
       >
         <svg width="40" height="60" viewBox="0 0 40 60">
           <circle cx="10" cy="10" r="3" fill="#F39C12" />
-          <circle cx="30" cy="10" r="3" fill="#4c020f" />
+          <circle cx="30" cy="10" r="3" fill="#301822" />
           <circle cx="20" cy="25" r="3" fill="#9B59B6" />
           <circle cx="10" cy="40" r="3" fill="#FF6B9D" />
-          <circle cx="30" cy="40" r="3" fill="#D4AF37" />
-          <circle cx="20" cy="55" r="3" fill="#4c020f" />
+          <circle cx="30" cy="40" r="3" fill="#db2579" />
+          <circle cx="20" cy="55" r="3" fill="#301822" />
         </svg>
       </motion.div>
 
@@ -259,8 +280,8 @@ export default function FeaturedCarousel() {
           <ellipse cx="50" cy="70" rx="15" ry="20" fill="#FF6B9D" opacity="0.6" />
           <ellipse cx="30" cy="30" rx="20" ry="25" fill="#9B59B6" opacity="0.5" />
           <ellipse cx="70" cy="30" rx="20" ry="25" fill="#9B59B6" opacity="0.5" />
-          <line x1="50" y1="10" x2="50" y2="90" stroke="#4c020f" strokeWidth="3" />
-          <circle cx="50" cy="50" r="4" fill="#D4AF37" />
+          <line x1="50" y1="10" x2="50" y2="90" stroke="#301822" strokeWidth="3" />
+          <circle cx="50" cy="50" r="4" fill="#db2579" />
         </svg>
       </motion.div>
 
@@ -284,7 +305,7 @@ export default function FeaturedCarousel() {
           <ellipse cx="50" cy="70" rx="12" ry="16" fill="#F39C12" opacity="0.6" />
           <ellipse cx="32" cy="30" rx="16" ry="20" fill="#3498DB" opacity="0.5" />
           <ellipse cx="68" cy="30" rx="16" ry="20" fill="#3498DB" opacity="0.5" />
-          <line x1="50" y1="15" x2="50" y2="85" stroke="#4c020f" strokeWidth="2.5" />
+          <line x1="50" y1="15" x2="50" y2="85" stroke="#301822" strokeWidth="2.5" />
         </svg>
       </motion.div>
 
@@ -304,7 +325,7 @@ export default function FeaturedCarousel() {
         <svg viewBox="0 0 100 100" fill="none" stroke="#FF6B9D" strokeWidth="2">
           <line x1="20" y1="80" x2="60" y2="40" strokeWidth="1.5" strokeDasharray="2,2" />
           <path d="M60 40 L70 30 L75 35 L65 45 Z" fill="#ffffff" opacity="0.6" />
-          <circle cx="72.5" cy="32.5" r="1.5" fill="#D4AF37" />
+          <circle cx="72.5" cy="32.5" r="1.5" fill="#db2579" />
         </svg>
       </motion.div>
 
@@ -399,7 +420,7 @@ export default function FeaturedCarousel() {
             >
               <Link
                 href="#achievements"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-[#FDF8F0] text-[#4c020f] rounded-full font-medium hover:bg-[#E8DFC0] transition-colors duration-300 shadow-lg"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-[#fae6e6] text-[#301822] rounded-full font-medium hover:bg-[#E8DFC0] transition-colors duration-300 shadow-lg"
               >
                 Explore
               </Link>
@@ -412,7 +433,7 @@ export default function FeaturedCarousel() {
                 rotate: [-2, 2, -2],
               }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-0 right-0 lg:right-[-50px] bg-[#FDF8F0] text-[#4c020f] px-6 py-3 rounded-full text-sm font-medium shadow-lg"
+              className="absolute top-0 right-0 lg:right-[-50px] bg-[#fae6e6] text-[#301822] px-6 py-3 rounded-full text-sm font-medium shadow-lg"
             >
               @rashmi
             </motion.div>
@@ -430,7 +451,7 @@ export default function FeaturedCarousel() {
             <motion.div
               whileHover={{ y: -10, scale: 1.02 }}
               transition={{ duration: 0.3 }}
-              className="relative bg-gradient-to-br from-white to-[#FDF8F0] rounded-[40px] overflow-hidden shadow-2xl p-8 border border-[#2d2d2d]/5"
+              className="relative bg-gradient-to-br from-white to-[#fae6e6] rounded-[40px] overflow-hidden shadow-2xl p-8 border border-[#2d2d2d]/5"
             >
               {/* Background Image Placeholder */}
               <div 
@@ -585,7 +606,7 @@ export default function FeaturedCarousel() {
               onClick={() => setCurrentAchievement(index)}
               className="cursor-pointer px-4 py-2 rounded-full text-xs font-medium transition-all duration-300"
               style={{
-                backgroundColor: currentAchievement === index ? achievement.color : '#FDF8F0',
+                backgroundColor: currentAchievement === index ? achievement.color : '#fae6e6',
                 color: currentAchievement === index ? 'white' : achievement.color,
                 border: `2px solid ${achievement.color}`,
               }}

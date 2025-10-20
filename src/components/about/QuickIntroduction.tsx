@@ -10,20 +10,20 @@ const featuredWorks = [
     id: 1,
     title: 'Royal Abbaya for HH Sheikha Moza',
     image: '/images/qiaf2021/qiaf2021-rashmi-live-painting.jpg',
-    bgColor: '#4c020f',
+    bgColor: '#301822',
     rotation: -15,
   },
   {
     id: 2,
     title: 'QIAF 2023',
     image: '/images/feature-photo-4.jpg',
-    bgColor: '#D4AF37',
+    bgColor: '#db2579',
     rotation: -7.5,
   },
   {
     id: 3,
     title: 'Designer Silk Collection',
-    image: '/images/rashmi-qiaf-2019-2.jpg',
+    image: '/images/qiaf2019/qiaf2019-live-painting-rashmi.jpg',
     bgColor: '#9B59B6',
     rotation: 0,
   },
@@ -70,7 +70,7 @@ export default function QuickIntroduction() {
   return (
     <section
       ref={ref}
-      className="relative py-20 md:py-32 bg-[#FDF8F0] overflow-hidden"
+      className="relative py-20 md:py-32 bg-[#fae6e6] overflow-hidden"
     >
       {/* Background decorative elements */}
       <motion.div
@@ -85,7 +85,7 @@ export default function QuickIntroduction() {
           ease: 'linear',
         }}
       >
-        <svg viewBox="0 0 100 100" fill="#4c020f">
+        <svg viewBox="0 0 100 100" fill="#301822">
           <circle cx="50" cy="50" r="40" />
           <circle cx="50" cy="50" r="25" fill="white" />
         </svg>
@@ -103,7 +103,7 @@ export default function QuickIntroduction() {
           ease: 'easeInOut',
         }}
       >
-        <svg viewBox="0 0 100 100" fill="none" stroke="#D4AF37" strokeWidth="2">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#db2579" strokeWidth="2">
           <path d="M50 10 L90 90 L10 90 Z" />
         </svg>
       </motion.div>
@@ -144,7 +144,7 @@ export default function QuickIntroduction() {
                 An Artist,
               </motion.span>
               <motion.span
-                className="block text-[#4c020f]"
+                className="block text-[#301822]"
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.5 }}
@@ -181,13 +181,13 @@ export default function QuickIntroduction() {
             >
               <a 
                 href="/about"
-                className="px-8 py-3 bg-[#4c020f] text-white rounded-full font-medium hover:bg-[#6d0314] transition-all duration-300 text-sm text-center"
+                className="px-8 py-3 bg-[#301822] text-white rounded-full font-medium hover:bg-[#6d0314] transition-all duration-300 text-sm text-center"
               >
                 Explore My Journey
               </a>
               <a 
                 href="/portfolio"
-                className="px-8 py-3 bg-transparent text-[#2d2d2d] rounded-full font-medium border-2 border-[#2d2d2d]/20 hover:border-[#4c020f] hover:text-[#4c020f] transition-all duration-300 text-sm text-center"
+                className="px-8 py-3 bg-transparent text-[#2d2d2d] rounded-full font-medium border-2 border-[#2d2d2d]/20 hover:border-[#301822] hover:text-[#301822] transition-all duration-300 text-sm text-center"
               >
                 View Portfolio
               </a>
@@ -278,7 +278,7 @@ export default function QuickIntroduction() {
                     {/* Floating label above first card */}
                     {index === 0 && (
                       <motion.div
-                        className="absolute -top-8 sm:-top-10 md:-top-12 left-1/2 transform -translate-x-1/2 bg-[#4c020f] text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[10px] sm:text-xs font-medium shadow-lg whitespace-nowrap"
+                        className="absolute -top-8 sm:-top-10 md:-top-12 left-1/2 transform -translate-x-1/2 bg-[#301822] text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[10px] sm:text-xs font-medium shadow-lg whitespace-nowrap"
                         initial={{ opacity: 0, y: 10 }}
                         animate={isInView ? { opacity: 1, y: [0, -5, 0] } : {}}
                         transition={{
@@ -298,7 +298,7 @@ export default function QuickIntroduction() {
                     {/* Floating label below last card */}
                     {index === totalCards - 1 && (
                       <motion.div
-                        className="absolute -bottom-8 sm:-bottom-10 md:-bottom-12 right-2 sm:right-4 bg-[#D4AF37] text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[10px] sm:text-xs font-medium shadow-lg"
+                        className="absolute -bottom-8 sm:-bottom-10 md:-bottom-12 right-2 sm:right-4 bg-[#db2579] text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[10px] sm:text-xs font-medium shadow-lg"
                         initial={{ opacity: 0, y: -10 }}
                         animate={isInView ? { opacity: 1, y: [0, 5, 0] } : {}}
                         transition={{
@@ -324,7 +324,7 @@ export default function QuickIntroduction() {
 
       {/* Bottom decorative line */}
       <motion.div
-        className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent"
+        className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#db2579] to-transparent"
         initial={{ scaleX: 0 }}
         animate={isInView ? { scaleX: 1 } : {}}
         transition={{ duration: 1, delay: 0.5 }}

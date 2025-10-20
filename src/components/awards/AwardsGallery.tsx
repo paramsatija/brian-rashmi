@@ -11,7 +11,7 @@ const awardImages = [
     image: "/images/awards-features-recognition/American Global Business Awards 2025.jpg",
     year: "2025",
     category: "Business Excellence",
-    bgColor: "#4c020f",
+    bgColor: "#301822",
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ const awardImages = [
     image: "/images/awards-features-recognition/Top Arab Cultural Leaders 2025 recognition.jpg",
     year: "2025",
     category: "Cultural Leadership",
-    bgColor: "#D4AF37",
+    bgColor: "#db2579",
   },
   {
     id: 3,
@@ -77,7 +77,7 @@ export default function AwardsGallery() {
   const [selectedAward, setSelectedAward] = useState<number | null>(null);
 
   return (
-    <section ref={containerRef} className="relative py-16 sm:py-20 md:py-24 bg-[#FDF8F0] overflow-hidden">
+    <section ref={containerRef} className="relative py-16 sm:py-20 md:py-24 bg-[#fae6e6] overflow-hidden">
       {/* Floating Award Icons */}
       <motion.div
         className="absolute top-[15%] right-[10%] text-5xl z-10 hidden md:block"
@@ -127,7 +127,7 @@ export default function AwardsGallery() {
         animate={{ rotate: 360, scale: [1, 1.2, 1] }}
         transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
       >
-        <svg viewBox="0 0 100 100" fill="#4c020f">
+        <svg viewBox="0 0 100 100" fill="#301822">
           <path d="M50 10 L61 35 L88 35 L67 52 L77 77 L50 60 L23 77 L33 52 L12 35 L39 35 Z" />
         </svg>
       </motion.div>
@@ -142,7 +142,7 @@ export default function AwardsGallery() {
             animate={isInView ? { opacity: 1 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <span className="text-sm font-medium tracking-[0.2em] text-[#4c020f]/70 uppercase">
+            <span className="text-sm font-medium tracking-[0.2em] text-[#301822]/70 uppercase">
               Hall of Excellence
             </span>
           </motion.div>
@@ -158,7 +158,7 @@ export default function AwardsGallery() {
               Major
             </motion.span>
             <motion.span
-              className="text-[#4c020f] block font-normal"
+              className="text-[#301822] block font-normal"
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.4 }}
@@ -174,11 +174,11 @@ export default function AwardsGallery() {
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.8, delay: 0.5 }}
           >
-            <div className="w-16 h-[1px] bg-gradient-to-r from-transparent to-[#4c020f]" />
-            <div className="w-2 h-2 rounded-full bg-[#D4AF37]" />
-            <div className="w-32 h-[1px] bg-gradient-to-r from-[#4c020f] to-[#D4AF37]" />
-            <div className="w-2 h-2 rounded-full bg-[#4c020f]" />
-            <div className="w-16 h-[1px] bg-gradient-to-r from-[#D4AF37] to-transparent" />
+            <div className="w-16 h-[1px] bg-gradient-to-r from-transparent to-[#301822]" />
+            <div className="w-2 h-2 rounded-full bg-[#db2579]" />
+            <div className="w-32 h-[1px] bg-gradient-to-r from-[#301822] to-[#db2579]" />
+            <div className="w-2 h-2 rounded-full bg-[#301822]" />
+            <div className="w-16 h-[1px] bg-gradient-to-r from-[#db2579] to-transparent" />
           </motion.div>
 
           {/* Description */}
@@ -214,7 +214,7 @@ export default function AwardsGallery() {
                 >
                   {/* Katara-style Expandable Card - Horizontal */}
                   <motion.div
-                    className="relative bg-[#FDF8F0] overflow-hidden transition-all duration-700 group-hover:shadow-2xl group-hover:shadow-[#4c020f]/20 h-[400px]"
+                    className="relative bg-[#fae6e6] overflow-hidden transition-all duration-700 group-hover:shadow-2xl group-hover:shadow-[#301822]/20 h-[400px]"
                     initial={{ width: "180px" }}
                     whileHover={{ 
                       width: "450px",
@@ -233,10 +233,10 @@ export default function AwardsGallery() {
                       />
                       
                       {/* Gradient Overlay for readability */}
-                      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#4c020f]/50 to-[#4c020f]/90" />
+                      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#301822]/50 to-[#301822]/90" />
                       
                       {/* Hover Gradient Overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-r from-[#4c020f]/95 via-[#4c020f]/70 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700" />
+                      <div className="absolute inset-0 bg-gradient-to-r from-[#301822]/95 via-[#301822]/70 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700" />
                     </div>
 
                     {/* Content Container */}
@@ -244,13 +244,13 @@ export default function AwardsGallery() {
                       {/* Collapsed State Content - Vertical Text */}
                       <div className="flex flex-col items-center justify-end h-full group-hover:opacity-0 transition-opacity duration-300">
                         {/* Year Badge */}
-                        <div className="bg-[#D4AF37] text-[#2d2d2d] px-2 py-1 text-xs font-medium tracking-wide shadow-lg mb-4 rotate-0">
+                        <div className="bg-[#db2579] text-[#2d2d2d] px-2 py-1 text-xs font-medium tracking-wide shadow-lg mb-4 rotate-0">
                           {award.year}
                         </div>
                         
                         {/* Vertical Title */}
                         <div className="writing-mode-vertical-rl transform rotate-180">
-                          <h3 className="text-sm font-light text-[#FDF8F0] whitespace-nowrap">
+                          <h3 className="text-sm font-light text-[#fae6e6] whitespace-nowrap">
                             {award.title}
                           </h3>
                         </div>
@@ -263,28 +263,28 @@ export default function AwardsGallery() {
                         whileHover={{ x: 0 }}
                       >
                         {/* Expanded Year Badge */}
-                        <div className="inline-block self-start bg-[#D4AF37] text-[#2d2d2d] px-4 py-2 text-sm font-medium tracking-wide shadow-lg mb-4">
+                        <div className="inline-block self-start bg-[#db2579] text-[#2d2d2d] px-4 py-2 text-sm font-medium tracking-wide shadow-lg mb-4">
                           {award.year}
                         </div>
 
                         {/* Expanded Title */}
-                        <h3 className="text-2xl font-light text-[#FDF8F0] mb-3 leading-tight">
+                        <h3 className="text-2xl font-light text-[#fae6e6] mb-3 leading-tight">
                           {award.title}
                         </h3>
 
                         {/* Category */}
-                        <p className="text-[#D4AF37] font-medium mb-4 text-sm tracking-wide uppercase">
+                        <p className="text-[#db2579] font-medium mb-4 text-sm tracking-wide uppercase">
                           {award.category}
                         </p>
 
                         {/* Description */}
-                        <p className="text-[#FDF8F0]/90 leading-relaxed font-light text-sm mb-6">
+                        <p className="text-[#fae6e6]/90 leading-relaxed font-light text-sm mb-6">
                           A prestigious recognition celebrating excellence and outstanding achievement in {award.category.toLowerCase()}.
                         </p>
 
                         {/* Elegant Button */}
                         <motion.button
-                          className="inline-flex items-center gap-2 text-[#FDF8F0] font-medium text-sm tracking-wide hover:gap-3 transition-all duration-300 bg-[#FDF8F0]/10 backdrop-blur-sm px-4 py-2 self-start hover:bg-[#D4AF37] hover:text-[#2d2d2d]"
+                          className="inline-flex items-center gap-2 text-[#fae6e6] font-medium text-sm tracking-wide hover:gap-3 transition-all duration-300 bg-[#fae6e6]/10 backdrop-blur-sm px-4 py-2 self-start hover:bg-[#db2579] hover:text-[#2d2d2d]"
                           whileHover={{ x: 5 }}
                         >
                           View Details
@@ -297,7 +297,7 @@ export default function AwardsGallery() {
 
                     {/* Hover indicator */}
                     <motion.div
-                      className="absolute left-1/2 bottom-4 transform -translate-x-1/2 text-[#FDF8F0] opacity-70 group-hover:opacity-0 transition-opacity duration-300"
+                      className="absolute left-1/2 bottom-4 transform -translate-x-1/2 text-[#fae6e6] opacity-70 group-hover:opacity-0 transition-opacity duration-300"
                       animate={{ y: [0, 5, 0] }}
                       transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                     >
@@ -335,7 +335,7 @@ export default function AwardsGallery() {
           {[...Array(15)].map((_, i) => (
             <motion.div
               key={`dot-${i}`}
-              className="absolute w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[#4c020f]/20"
+              className="absolute w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[#301822]/20"
               style={{
                 top: `${Math.random() * 80 + 10}%`,
                 left: `${Math.random() * 90 + 5}%`,
@@ -362,7 +362,7 @@ export default function AwardsGallery() {
         animate={isInView ? { opacity: 0.05 } : {}}
       >
         <svg viewBox="0 0 1200 120" className="w-full h-full" preserveAspectRatio="none">
-          <path d="M0,50 Q300,100 600,50 T1200,50 L1200,120 L0,120 Z" fill="currentColor" className="text-[#4c020f]" />
+          <path d="M0,50 Q300,100 600,50 T1200,50 L1200,120 L0,120 Z" fill="currentColor" className="text-[#301822]" />
         </svg>
       </motion.div>
     </section>

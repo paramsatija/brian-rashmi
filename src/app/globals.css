@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FDF8F0;
+  --background: #fae6e6;
   --foreground: #2d2d2d;
-  --primary: #4c020f;
-  --accent: #D4AF37;
+  --primary: #301822;
+  --accent: #db2579;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,6 +22,27 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-outfit), 'Lora', Georgia, serif;
+}
+
+/**
+ * Accessibility: Respect user's motion preferences
+ * Disables animations for users with motion sensitivity
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  /* Framer Motion respects this, but adding for redundancy */
+  [data-framer-motion] {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* Vertical writing mode for carousel cards */
@@ -47,4 +68,43 @@ h1, h2, h3, h4, h5, h6 {
 
 .carousel-container::-webkit-scrollbar-thumb:hover {
   background: rgba(76, 2, 15, 0.5);
+}
+
+/* Infinite Marquee Animation for Partnerships */
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.marquee-content {
+  display: flex;
+  gap: 2rem;
+  animation: marquee 40s linear infinite;
+  will-change: transform;
+}
+
+/* Pause on hover */
+.marquee-container:hover .marquee-content {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  flex-shrink: 0;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-content {
+    animation: none !important;
+  }
 }

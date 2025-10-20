@@ -11,7 +11,7 @@ const awards = [
     organization: "Global Business Summit",
     description: "Recognized for outstanding contribution to art and entrepreneurship in the Middle East region.",
     icon: "🏆",
-    color: "from-[#4c020f] to-[#D4AF37]",
+    color: "from-[#301822] to-[#db2579]",
   },
   {
     id: 2,
@@ -20,7 +20,7 @@ const awards = [
     organization: "Asia Cultural Forum",
     description: "Honored for promoting Asian art and culture on the international stage.",
     icon: "🌟",
-    color: "from-[#D4AF37] to-[#4c020f]",
+    color: "from-[#db2579] to-[#301822]",
   },
   {
     id: 3,
@@ -29,7 +29,7 @@ const awards = [
     organization: "Club for UNESCO of Art & Letters of Achaia",
     description: "Awarded for excellence in artistic achievement and cultural preservation.",
     icon: "🎨",
-    color: "from-[#4c020f] to-[#D4AF37]",
+    color: "from-[#301822] to-[#db2579]",
   },
   {
     id: 4,
@@ -38,7 +38,7 @@ const awards = [
     organization: "Global Art Forum",
     description: "Finalist recognition for outstanding contribution to contemporary art.",
     icon: "✨",
-    color: "from-[#D4AF37] to-[#4c020f]",
+    color: "from-[#db2579] to-[#301822]",
   },
   {
     id: 5,
@@ -47,7 +47,7 @@ const awards = [
     organization: "Ministry of Culture, State of Qatar",
     description: "Official recognition from the Director of the Ministry of Culture for cultural contributions.",
     icon: "📜",
-    color: "from-[#4c020f] to-[#D4AF37]",
+    color: "from-[#301822] to-[#db2579]",
   },
   {
     id: 6,
@@ -56,7 +56,7 @@ const awards = [
     organization: "Qatar International Art Festival",
     description: "Founding and successfully organizing one of Qatar's largest international art events.",
     icon: "🎪",
-    color: "from-[#D4AF37] to-[#4c020f]",
+    color: "from-[#db2579] to-[#301822]",
   },
 ];
 
@@ -116,7 +116,7 @@ export default function AwardsPress() {
   const isInView = useInView(containerRef, { once: false, margin: "-100px" });
 
   return (
-    <section className="relative py-16 sm:py-20 md:py-24 bg-[#FDF8F0] overflow-hidden">
+    <section className="relative py-16 sm:py-20 md:py-24 bg-[#fae6e6] overflow-hidden">
       {/* Floating Trophy/Award Badges */}
       <motion.div
         className="absolute top-[18%] right-[10%] text-5xl z-10"
@@ -228,7 +228,7 @@ export default function AwardsPress() {
           <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6">
             <span className="text-gray-900">Awards & </span>
             <motion.span
-              className="text-[#4c020f]"
+              className="text-[#301822]"
               initial={{ opacity: 0, x: -20 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.3 }}

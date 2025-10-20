@@ -1,0 +1,16 @@
+# robots.txt for Rashmi Agarwal Portfolio
+
+# Allow all search engines to crawl the site
+User-agent: *
+Allow: /
+
+# Disallow admin or private areas (add as needed)
+# Disallow: /admin/
+# Disallow: /private/
+
+# Sitemap location
+Sitemap: https://www.rashmiagarwal.net/sitemap.xml
+
+# Crawl-delay for polite crawling
+Crawl-delay: 1
+

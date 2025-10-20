@@ -4,8 +4,8 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
 const floatingBadges = [
-  { id: 1, text: "🏆 Excellence", position: { top: "15%", left: "10%" }, color: "bg-[#4c020f]" },
-  { id: 2, text: "✨ Recognition", position: { top: "25%", right: "12%" }, color: "bg-[#D4AF37]" },
+  { id: 1, text: "🏆 Excellence", position: { top: "15%", left: "10%" }, color: "bg-[#301822]" },
+  { id: 2, text: "✨ Recognition", position: { top: "25%", right: "12%" }, color: "bg-[#db2579]" },
   { id: 3, text: "🌟 Achievement", position: { bottom: "30%", left: "8%" }, color: "bg-purple-600" },
   { id: 4, text: "💫 Impact", position: { bottom: "35%", right: "15%" }, color: "bg-blue-600" },
 ];
@@ -17,15 +17,15 @@ export default function AwardsHero() {
   return (
     <section 
       ref={containerRef}
-      className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-[#FDF8F0] via-[#F8F3E8] to-[#FDF8F0] overflow-hidden pt-20 md:pt-24"
+      className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-[#fae6e6] via-[#F8F3E8] to-[#fae6e6] overflow-hidden pt-20 md:pt-24"
     >
       {/* Elegant Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-0 left-0 w-full h-full" 
              style={{
-               backgroundImage: `radial-gradient(circle at 30% 20%, #4c020f 1px, transparent 1px),
-                                radial-gradient(circle at 70% 60%, #D4AF37 1px, transparent 1px),
-                                radial-gradient(circle at 20% 80%, #4c020f 1px, transparent 1px)`,
+               backgroundImage: `radial-gradient(circle at 30% 20%, #301822 1px, transparent 1px),
+                                radial-gradient(circle at 70% 60%, #db2579 1px, transparent 1px),
+                                radial-gradient(circle at 20% 80%, #301822 1px, transparent 1px)`,
                backgroundSize: '100px 100px, 150px 150px, 80px 80px'
              }}
         />
@@ -86,7 +86,7 @@ export default function AwardsHero() {
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ duration: 0.8, delay: 0.3 }}
             >
-              <span className="text-sm font-medium tracking-[0.2em] text-[#4c020f]/70 uppercase">
+              <span className="text-sm font-medium tracking-[0.2em] text-[#301822]/70 uppercase">
                 Celebrating Excellence
               </span>
             </motion.div>
@@ -100,7 +100,7 @@ export default function AwardsHero() {
               transition={{ duration: 0.8, delay: 0.4 }}
             >
               <span className="text-[#2d2d2d] block mb-2">Awards &</span>
-              <span className="text-[#4c020f] block font-normal">Recognition</span>
+              <span className="text-[#301822] block font-normal">Recognition</span>
             </motion.h1>
 
             {/* Elegant Divider */}
@@ -110,11 +110,11 @@ export default function AwardsHero() {
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              <div className="w-16 h-[1px] bg-gradient-to-r from-transparent to-[#4c020f]" />
-              <div className="w-2 h-2 rounded-full bg-[#D4AF37]" />
-              <div className="w-32 h-[1px] bg-gradient-to-r from-[#4c020f] to-[#D4AF37]" />
-              <div className="w-2 h-2 rounded-full bg-[#4c020f]" />
-              <div className="w-16 h-[1px] bg-gradient-to-r from-[#D4AF37] to-transparent" />
+              <div className="w-16 h-[1px] bg-gradient-to-r from-transparent to-[#301822]" />
+              <div className="w-2 h-2 rounded-full bg-[#db2579]" />
+              <div className="w-32 h-[1px] bg-gradient-to-r from-[#301822] to-[#db2579]" />
+              <div className="w-2 h-2 rounded-full bg-[#301822]" />
+              <div className="w-16 h-[1px] bg-gradient-to-r from-[#db2579] to-transparent" />
             </motion.div>
 
             {/* Description */}

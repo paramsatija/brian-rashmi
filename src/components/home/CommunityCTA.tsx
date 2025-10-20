@@ -56,7 +56,7 @@ export default function CommunityCTA() {
     const router = useRouter();
 
     return (
-        <section className="relative min-h-screen bg-[#FDF8F0] py-32 overflow-hidden flex items-center justify-center">
+        <section className="relative min-h-screen bg-[#fae6e6] py-32 overflow-hidden flex items-center justify-center">
             {/* Floating Community Members */}
             <div className="absolute inset-0 pointer-events-none overflow-visible">
                 {communityMembers.map((member, index) => (
@@ -154,7 +154,7 @@ export default function CommunityCTA() {
                         transition={{ duration: 0.8, delay: 0.6 }}
                     >
                         <motion.button
-                            className="px-8 py-3 bg-[#4c020f] text-white rounded-full font-semibold text-base hover:bg-[#6a0310] transition-colors shadow-md"
+                            className="px-8 py-3 bg-[#301822] text-white rounded-full font-semibold text-base hover:bg-[#6a0310] transition-colors shadow-md"
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             onClick={() => router.push('/contact')}
@@ -163,7 +163,7 @@ export default function CommunityCTA() {
                         </motion.button>
 
                         <motion.button
-                            className="px-8 py-3 bg-[#FDF8F0] text-[#4c020f] border-2 border-[#4c020f] rounded-full font-semibold text-base hover:bg-[#4c020f] hover:text-white transition-colors"
+                            className="px-8 py-3 bg-[#fae6e6] text-[#301822] border-2 border-[#301822] rounded-full font-semibold text-base hover:bg-[#301822] hover:text-white transition-colors"
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             onClick={() => router.push('/portfolio')}
@@ -175,7 +175,7 @@ export default function CommunityCTA() {
             </div>
 
             {/* Background Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-b from-white via-[#FDF8F0]/50 to-white pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-b from-white via-[#fae6e6]/50 to-white pointer-events-none" />
         </section>
     );
 }

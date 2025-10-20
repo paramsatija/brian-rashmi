@@ -11,7 +11,7 @@ const contactInfo = [
     label: "Email",
     value: "rashmi.maps@gmail.com",
     link: "mailto:rashmi.maps@gmail.com",
-    color: "from-[#4c020f] to-[#D4AF37]",
+    color: "from-[#301822] to-[#db2579]",
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ const contactInfo = [
     label: "Phone",
     value: "+974 5560 3845",
     link: "tel:+97455603845",
-    color: "from-[#D4AF37] to-[#4c020f]",
+    color: "from-[#db2579] to-[#301822]",
   },
   
 ];
@@ -118,12 +118,12 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="relative py-16 sm:py-20 md:py-24 bg-gradient-to-br from-[#4c020f] via-[#6a0414] to-[#4c020f] overflow-hidden min-h-screen flex items-center">
+    <section className="relative py-16 sm:py-20 md:py-24 bg-gradient-to-br from-[#301822] via-[#6a0414] to-[#301822] overflow-hidden min-h-screen flex items-center">
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         {/* Gradient Orbs */}
         <motion.div
-          className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-[#D4AF37]/30 to-transparent rounded-full blur-3xl"
+          className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-[#db2579]/30 to-transparent rounded-full blur-3xl"
           animate={{
             scale: [1, 1.2, 1],
             opacity: [0.3, 0.5, 0.3],
@@ -135,7 +135,7 @@ export default function ContactSection() {
           }}
         />
         <motion.div
-          className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-br from-[#FDF8F0]/20 to-transparent rounded-full blur-3xl"
+          className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-br from-[#fae6e6]/20 to-transparent rounded-full blur-3xl"
           animate={{
             scale: [1, 1.3, 1],
             opacity: [0.2, 0.4, 0.2],
@@ -171,7 +171,7 @@ export default function ContactSection() {
             style={{
               top: `${Math.random() * 100}%`,
               left: `${Math.random() * 100}%`,
-              background: i % 3 === 0 ? '#D4AF37' : i % 2 === 0 ? '#FDF8F0' : '#ff69b4',
+              background: i % 3 === 0 ? '#db2579' : i % 2 === 0 ? '#fae6e6' : '#ff69b4',
             }}
             animate={{
               y: [0, -30, 0],
@@ -190,7 +190,7 @@ export default function ContactSection() {
 
       {/* Floating Interactive Elements */}
       <motion.div
-        className="absolute top-[15%] right-[8%] bg-gradient-to-br from-[#D4AF37] to-[#FFD700] text-[#2d2d2d] px-6 py-3 rounded-full text-sm font-bold shadow-2xl z-10 backdrop-blur-sm border-2 border-[#FDF8F0]/30"
+        className="absolute top-[15%] right-[8%] bg-gradient-to-br from-[#db2579] to-[#FFD700] text-[#2d2d2d] px-6 py-3 rounded-full text-sm font-bold shadow-2xl z-10 backdrop-blur-sm border-2 border-[#fae6e6]/30"
         initial={{ opacity: 0, y: -20, rotate: -15 }}
         animate={{ opacity: 1, y: [0, -15, 0], rotate: [-15, 0, -15] }}
         transition={{
@@ -237,7 +237,7 @@ export default function ContactSection() {
         animate={{ rotate: 360 }}
         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
       >
-        <svg viewBox="0 0 100 100" className="w-full h-full text-[#D4AF37]">
+        <svg viewBox="0 0 100 100" className="w-full h-full text-[#db2579]">
           <path d="M50 10 L61 35 L88 35 L67 52 L77 77 L50 60 L23 77 L33 52 L12 35 L39 35 Z" fill="currentColor" />
         </svg>
       </motion.div>
@@ -256,7 +256,7 @@ export default function ContactSection() {
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <span className="text-sm font-medium tracking-[0.3em] text-[#D4AF37] uppercase">
+            <span className="text-sm font-medium tracking-[0.3em] text-[#db2579] uppercase">
               Get In Touch
             </span>
           </motion.div>
@@ -267,9 +267,9 @@ export default function ContactSection() {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            <span className="text-[#FDF8F0] block mb-2">Let's Create</span>
+            <span className="text-[#fae6e6] block mb-2">Let's Create</span>
             <motion.span
-              className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#FFD700] to-[#D4AF37] font-normal"
+              className="text-transparent bg-clip-text bg-gradient-to-r from-[#db2579] via-[#FFD700] to-[#db2579] font-normal"
               animate={{
                 backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
               }}
@@ -292,15 +292,15 @@ export default function ContactSection() {
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.8, delay: 0.5 }}
           >
-            <div className="w-16 h-[2px] bg-gradient-to-r from-transparent to-[#FDF8F0]" />
-            <div className="w-3 h-3 rounded-full bg-[#D4AF37] animate-pulse" />
-            <div className="w-32 h-[2px] bg-gradient-to-r from-[#FDF8F0] to-[#D4AF37]" />
-            <div className="w-3 h-3 rounded-full bg-[#FDF8F0] animate-pulse" />
-            <div className="w-16 h-[2px] bg-gradient-to-r from-[#D4AF37] to-transparent" />
+            <div className="w-16 h-[2px] bg-gradient-to-r from-transparent to-[#fae6e6]" />
+            <div className="w-3 h-3 rounded-full bg-[#db2579] animate-pulse" />
+            <div className="w-32 h-[2px] bg-gradient-to-r from-[#fae6e6] to-[#db2579]" />
+            <div className="w-3 h-3 rounded-full bg-[#fae6e6] animate-pulse" />
+            <div className="w-16 h-[2px] bg-gradient-to-r from-[#db2579] to-transparent" />
           </motion.div>
 
           <motion.p
-            className="text-lg sm:text-xl text-[#FDF8F0]/80 max-w-2xl mx-auto font-light leading-relaxed"
+            className="text-lg sm:text-xl text-[#fae6e6]/80 max-w-2xl mx-auto font-light leading-relaxed"
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
             transition={{ duration: 0.6, delay: 0.6 }}
@@ -315,7 +315,7 @@ export default function ContactSection() {
             {/* Contact Methods */}
             <div>
               <motion.h3
-                className="text-2xl sm:text-3xl font-light text-[#FDF8F0] mb-6"
+                className="text-2xl sm:text-3xl font-light text-[#fae6e6] mb-6"
                 initial={{ opacity: 0, x: -30 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.4 }}
@@ -333,9 +333,9 @@ export default function ContactSection() {
                     transition={{ duration: 0.6, delay: 0.5 + index * 0.1 }}
                     whileHover={{ x: 5, scale: 1.02 }}
                   >
-                    <div className="relative overflow-hidden bg-gradient-to-br from-[#FDF8F0]/10 to-[#FDF8F0]/5 backdrop-blur-xl rounded-2xl p-6 flex items-center gap-4 shadow-lg hover:shadow-2xl transition-all border border-[#FDF8F0]/20 hover:border-[#D4AF37]/50">
+                    <div className="relative overflow-hidden bg-gradient-to-br from-[#fae6e6]/10 to-[#fae6e6]/5 backdrop-blur-xl rounded-2xl p-6 flex items-center gap-4 shadow-lg hover:shadow-2xl transition-all border border-[#fae6e6]/20 hover:border-[#db2579]/50">
                       {/* Animated gradient overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-r from-[#D4AF37]/0 via-[#D4AF37]/10 to-[#D4AF37]/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                      <div className="absolute inset-0 bg-gradient-to-r from-[#db2579]/0 via-[#db2579]/10 to-[#db2579]/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                       
                       <motion.div 
                         className="relative z-10 text-5xl"
@@ -345,13 +345,13 @@ export default function ContactSection() {
                         {info.icon}
                       </motion.div>
                       <div className="relative z-10">
-                        <p className="text-xs sm:text-sm text-[#D4AF37] mb-1 uppercase tracking-wide font-medium">{info.label}</p>
-                        <p className="text-base sm:text-lg font-semibold text-[#FDF8F0] group-hover:text-[#D4AF37] transition-colors">{info.value}</p>
+                        <p className="text-xs sm:text-sm text-[#db2579] mb-1 uppercase tracking-wide font-medium">{info.label}</p>
+                        <p className="text-base sm:text-lg font-semibold text-[#fae6e6] group-hover:text-[#db2579] transition-colors">{info.value}</p>
                       </div>
 
                       {/* Arrow indicator */}
                       <motion.div 
-                        className="ml-auto relative z-10 text-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="ml-auto relative z-10 text-[#db2579] opacity-0 group-hover:opacity-100 transition-opacity"
                         initial={{ x: -10 }}
                         whileHover={{ x: 0 }}
                       >
@@ -399,7 +399,7 @@ export default function ContactSection() {
             {/* Organizations */}
             <div>
               <motion.h3
-                className="text-2xl sm:text-3xl font-light text-[#FDF8F0] mb-6"
+                className="text-2xl sm:text-3xl font-light text-[#fae6e6] mb-6"
                 initial={{ opacity: 0, x: -30 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.6, delay: 1 }}
@@ -410,7 +410,7 @@ export default function ContactSection() {
                 {organizations.map((org, index) => (
                   <motion.div
                     key={org.id}
-                    className="group relative overflow-hidden bg-gradient-to-br from-[#FDF8F0]/10 to-[#FDF8F0]/5 backdrop-blur-xl rounded-xl p-5 sm:p-6 shadow-lg hover:shadow-2xl transition-all border border-[#FDF8F0]/20 hover:border-[#D4AF37]/50"
+                    className="group relative overflow-hidden bg-gradient-to-br from-[#fae6e6]/10 to-[#fae6e6]/5 backdrop-blur-xl rounded-xl p-5 sm:p-6 shadow-lg hover:shadow-2xl transition-all border border-[#fae6e6]/20 hover:border-[#db2579]/50"
                     initial={{ opacity: 0, x: -30 }}
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
                     transition={{ duration: 0.6, delay: 1.1 + index * 0.1 }}
@@ -428,11 +428,11 @@ export default function ContactSection() {
                         {org.icon}
                       </motion.div>
                       <div className="flex-1">
-                        <h4 className="font-semibold text-[#FDF8F0] text-base sm:text-lg mb-1 group-hover:text-[#D4AF37] transition-colors">{org.name}</h4>
-                        <p className="text-sm text-[#D4AF37] mb-2 font-medium">{org.role}</p>
+                        <h4 className="font-semibold text-[#fae6e6] text-base sm:text-lg mb-1 group-hover:text-[#db2579] transition-colors">{org.name}</h4>
+                        <p className="text-sm text-[#db2579] mb-2 font-medium">{org.role}</p>
                         <a
                           href={org.link}
-                          className="text-xs sm:text-sm text-[#FDF8F0]/70 hover:text-[#D4AF37] transition-colors inline-flex items-center gap-2 group-hover:gap-3 duration-300"
+                          className="text-xs sm:text-sm text-[#fae6e6]/70 hover:text-[#db2579] transition-colors inline-flex items-center gap-2 group-hover:gap-3 duration-300"
                         >
                           {org.website}
                           {org.link !== "#" && (
@@ -455,17 +455,17 @@ export default function ContactSection() {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.6 }}
           >
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#FDF8F0]/15 to-[#FDF8F0]/5 backdrop-blur-2xl rounded-3xl shadow-2xl p-6 sm:p-8 md:p-10 border border-[#FDF8F0]/30">
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#fae6e6]/15 to-[#fae6e6]/5 backdrop-blur-2xl rounded-3xl shadow-2xl p-6 sm:p-8 md:p-10 border border-[#fae6e6]/30">
               {/* Animated corner accents */}
-              <div className="absolute top-0 left-0 w-20 h-20 border-t-2 border-l-2 border-[#D4AF37] opacity-50" />
-              <div className="absolute bottom-0 right-0 w-20 h-20 border-b-2 border-r-2 border-[#D4AF37] opacity-50" />
+              <div className="absolute top-0 left-0 w-20 h-20 border-t-2 border-l-2 border-[#db2579] opacity-50" />
+              <div className="absolute bottom-0 right-0 w-20 h-20 border-b-2 border-r-2 border-[#db2579] opacity-50" />
               
               {/* Floating particles inside form */}
               <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 {[...Array(10)].map((_, i) => (
                   <motion.div
                     key={i}
-                    className="absolute w-1 h-1 rounded-full bg-[#D4AF37]"
+                    className="absolute w-1 h-1 rounded-full bg-[#db2579]"
                     style={{
                       top: `${Math.random() * 100}%`,
                       left: `${Math.random() * 100}%`,
@@ -483,13 +483,13 @@ export default function ContactSection() {
                 ))}
               </div>
 
-              <h3 className="relative z-10 text-2xl sm:text-3xl font-light text-[#FDF8F0] mb-6 sm:mb-8">
+              <h3 className="relative z-10 text-2xl sm:text-3xl font-light text-[#fae6e6] mb-6 sm:mb-8">
                 Send a Message
               </h3>
 
               <form onSubmit={handleSubmit} className="relative z-10 space-y-5">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-[#D4AF37] mb-2">
+                  <label htmlFor="name" className="block text-sm font-medium text-[#db2579] mb-2">
                     Your Name
                   </label>
                   <input
@@ -499,13 +499,13 @@ export default function ContactSection() {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3.5 rounded-xl border-2 border-[#FDF8F0]/30 bg-[#FDF8F0]/10 backdrop-blur-sm focus:border-[#D4AF37] focus:bg-[#FDF8F0]/20 focus:outline-none transition-all text-[#FDF8F0] placeholder-[#FDF8F0]/50"
+                    className="w-full px-4 py-3.5 rounded-xl border-2 border-[#fae6e6]/30 bg-[#fae6e6]/10 backdrop-blur-sm focus:border-[#db2579] focus:bg-[#fae6e6]/20 focus:outline-none transition-all text-[#fae6e6] placeholder-[#fae6e6]/50"
                     placeholder="John Doe"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-[#D4AF37] mb-2">
+                  <label htmlFor="email" className="block text-sm font-medium text-[#db2579] mb-2">
                     Email Address
                   </label>
                   <input
@@ -515,13 +515,13 @@ export default function ContactSection() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3.5 rounded-xl border-2 border-[#FDF8F0]/30 bg-[#FDF8F0]/10 backdrop-blur-sm focus:border-[#D4AF37] focus:bg-[#FDF8F0]/20 focus:outline-none transition-all text-[#FDF8F0] placeholder-[#FDF8F0]/50"
+                    className="w-full px-4 py-3.5 rounded-xl border-2 border-[#fae6e6]/30 bg-[#fae6e6]/10 backdrop-blur-sm focus:border-[#db2579] focus:bg-[#fae6e6]/20 focus:outline-none transition-all text-[#fae6e6] placeholder-[#fae6e6]/50"
                     placeholder="john@example.com"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="subject" className="block text-sm font-medium text-[#D4AF37] mb-2">
+                  <label htmlFor="subject" className="block text-sm font-medium text-[#db2579] mb-2">
                     Subject
                   </label>
                   <input
@@ -531,13 +531,13 @@ export default function ContactSection() {
                     value={formData.subject}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3.5 rounded-xl border-2 border-[#FDF8F0]/30 bg-[#FDF8F0]/10 backdrop-blur-sm focus:border-[#D4AF37] focus:bg-[#FDF8F0]/20 focus:outline-none transition-all text-[#FDF8F0] placeholder-[#FDF8F0]/50"
+                    className="w-full px-4 py-3.5 rounded-xl border-2 border-[#fae6e6]/30 bg-[#fae6e6]/10 backdrop-blur-sm focus:border-[#db2579] focus:bg-[#fae6e6]/20 focus:outline-none transition-all text-[#fae6e6] placeholder-[#fae6e6]/50"
                     placeholder="Project Inquiry"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-[#D4AF37] mb-2">
+                  <label htmlFor="message" className="block text-sm font-medium text-[#db2579] mb-2">
                     Message
                   </label>
                   <textarea
@@ -547,7 +547,7 @@ export default function ContactSection() {
                     onChange={handleChange}
                     required
                     rows={5}
-                    className="w-full px-4 py-3.5 rounded-xl border-2 border-[#FDF8F0]/30 bg-[#FDF8F0]/10 backdrop-blur-sm focus:border-[#D4AF37] focus:bg-[#FDF8F0]/20 focus:outline-none transition-all resize-none text-[#FDF8F0] placeholder-[#FDF8F0]/50"
+                    className="w-full px-4 py-3.5 rounded-xl border-2 border-[#fae6e6]/30 bg-[#fae6e6]/10 backdrop-blur-sm focus:border-[#db2579] focus:bg-[#fae6e6]/20 focus:outline-none transition-all resize-none text-[#fae6e6] placeholder-[#fae6e6]/50"
                     placeholder="Tell me about your project..."
                   />
                 </div>
@@ -557,7 +557,7 @@ export default function ContactSection() {
                   className={`relative overflow-hidden w-full py-4 rounded-xl font-semibold text-base transition-all ${
                     formStatus === "sent"
                       ? "bg-gradient-to-r from-green-500 to-emerald-600 text-white"
-                      : "bg-gradient-to-r from-[#D4AF37] to-[#FFD700] text-[#2d2d2d] hover:shadow-2xl hover:shadow-[#D4AF37]/50"
+                      : "bg-gradient-to-r from-[#db2579] to-[#FFD700] text-[#2d2d2d] hover:shadow-2xl hover:shadow-[#db2579]/50"
                   }`}
                   whileHover={{ scale: formStatus === "idle" ? 1.02 : 1 }}
                   whileTap={{ scale: formStatus === "idle" ? 0.98 : 1 }}
@@ -586,7 +586,7 @@ export default function ContactSection() {
 
               {formStatus === "sent" && (
                 <motion.p
-                  className="mt-4 text-center text-[#D4AF37] font-medium text-sm"
+                  className="mt-4 text-center text-[#db2579] font-medium text-sm"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                 >

@@ -9,7 +9,7 @@ const imageCards = [
     id: 1,
     title: "Rashmi Painting",
     image: "/images/rashmi-painting.jpg",
-    bgColor: "#4c020f",
+    bgColor: "#301822",
     emoji: "🎨",
   },
   {
@@ -67,6 +67,18 @@ export default function AnimatedImageGallery() {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: false, margin: "-150px" });
   const [cardSpacing, setCardSpacing] = useState(160);
+  
+  // Generate dot positions ONLY on client side to avoid hydration mismatch
+  const [dotPositions, setDotPositions] = useState<Array<{ top: string; left: string }>>([]);
+
+  useEffect(() => {
+    // Generate random positions for decorative dots (client-side only)
+    const positions = Array.from({ length: 12 }, () => ({
+      top: `${Math.random() * 80 + 10}%`,
+      left: `${Math.random() * 90 + 5}%`,
+    }));
+    setDotPositions(positions);
+  }, []);
 
   useEffect(() => {
     // Handle responsive card spacing
@@ -88,7 +100,7 @@ export default function AnimatedImageGallery() {
   }, []);
 
   return (
-    <section ref={containerRef} className="relative py-16 sm:py-20 md:py-24 bg-[#4c020f] overflow-hidden">
+    <section ref={containerRef} className="relative py-16 sm:py-20 md:py-24 bg-[#301822] overflow-hidden" style={{ position: 'relative' }}>
       {/* Floating Username Badges */}
       {floatingBadges.map((badge, index) => (
         <motion.div
@@ -121,13 +133,13 @@ export default function AnimatedImageGallery() {
           ease: 'linear',
         }}
       >
-        <svg viewBox="0 0 100 100" fill="#4c020f">
+        <svg viewBox="0 0 100 100" fill="#301822">
           <path d="M50 10 L61 35 L88 35 L67 52 L77 77 L50 60 L23 77 L33 52 L12 35 L39 35 Z" />
         </svg>
       </motion.div>
 
       <motion.div
-        className="absolute bottom-32 left-24 w-20 h-20 rounded-full bg-[#4c020f] opacity-5"
+        className="absolute bottom-32 left-24 w-20 h-20 rounded-full bg-[#301822] opacity-5"
         animate={{ scale: [1, 1.3, 1] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -161,7 +173,7 @@ export default function AnimatedImageGallery() {
               Through
             </motion.span>
             <motion.span
-              className="inline-block text-[#D4AF37]"
+              className="inline-block text-[#db2579]"
               initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.5 }}
@@ -251,29 +263,28 @@ export default function AnimatedImageGallery() {
           </div>
         </div>
 
-        {/* Small decorative dots */}
-        <div className="absolute inset-0 pointer-events-none">
-          {[...Array(12)].map((_, i) => (
-            <motion.div
-              key={`dot-${i}`}
-              className="absolute w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[#4c020f]/20"
-              style={{
-                top: `${Math.random() * 80 + 10}%`,
-                left: `${Math.random() * 90 + 5}%`,
-              }}
-              animate={{
-                scale: [1, 1.5, 1],
-                opacity: [0.2, 0.5, 0.2],
-              }}
-              transition={{
-                duration: 3 + i * 0.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: i * 0.2,
-              }}
-            />
-          ))}
-        </div>
+        {/* Small decorative dots - rendered only after client mount to avoid hydration mismatch */}
+        {dotPositions.length > 0 && (
+          <div className="absolute inset-0 pointer-events-none">
+            {dotPositions.map((position, i) => (
+              <motion.div
+                key={`dot-${i}`}
+                className="absolute w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[#301822]/20"
+                style={position}
+                animate={{
+                  scale: [1, 1.5, 1],
+                  opacity: [0.2, 0.5, 0.2],
+                }}
+                transition={{
+                  duration: 3 + i * 0.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: i * 0.2,
+                }}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Bottom decorative wave */}
@@ -283,7 +294,7 @@ export default function AnimatedImageGallery() {
         animate={isInView ? { opacity: 0.05 } : {}}
       >
         <svg viewBox="0 0 1200 120" className="w-full h-full" preserveAspectRatio="none">
-          <path d="M0,50 Q300,100 600,50 T1200,50 L1200,120 L0,120 Z" fill="currentColor" className="text-[#4c020f]" />
+          <path d="M0,50 Q300,100 600,50 T1200,50 L1200,120 L0,120 Z" fill="currentColor" className="text-[#301822]" />
         </svg>
       </motion.div>
     </section>

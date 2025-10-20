@@ -84,7 +84,7 @@ export default function PortfolioGallery() {
   
     <section ref={containerRef} className="relative overflow-hidden">
       {/* Hero Section with Filters */}
-      <div className="relative py-16 sm:py-20 md:py-24 bg-[#FDF8F0]">
+      <div className="relative py-16 sm:py-20 md:py-24 bg-[#fae6e6]">
         <div className="container mx-auto px-4 sm:px-6 md:px-8">
           {/* Header */}
           <motion.div className="text-center mb-16 sm:mb-20 max-w-5xl mx-auto">
@@ -94,7 +94,7 @@ export default function PortfolioGallery() {
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <span className="text-sm font-medium tracking-[0.2em] text-[#4c020f]/70 uppercase">
+              <span className="text-sm font-medium tracking-[0.2em] text-[#301822]/70 uppercase">
                 Portfolio Overview
               </span>
             </motion.div>
@@ -109,7 +109,7 @@ export default function PortfolioGallery() {
                 Creative
               </motion.span>
               <motion.span
-                className="text-[#4c020f] block font-normal"
+                className="text-[#301822] block font-normal"
                 initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: 0.4 }}
@@ -125,11 +125,11 @@ export default function PortfolioGallery() {
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.8, delay: 0.5 }}
             >
-              <div className="w-16 h-[1px] bg-gradient-to-r from-transparent to-[#4c020f]" />
-              <div className="w-2 h-2 rounded-full bg-[#D4AF37]" />
-              <div className="w-32 h-[1px] bg-gradient-to-r from-[#4c020f] to-[#D4AF37]" />
-              <div className="w-2 h-2 rounded-full bg-[#4c020f]" />
-              <div className="w-16 h-[1px] bg-gradient-to-r from-[#D4AF37] to-transparent" />
+              <div className="w-16 h-[1px] bg-gradient-to-r from-transparent to-[#301822]" />
+              <div className="w-2 h-2 rounded-full bg-[#db2579]" />
+              <div className="w-32 h-[1px] bg-gradient-to-r from-[#301822] to-[#db2579]" />
+              <div className="w-2 h-2 rounded-full bg-[#301822]" />
+              <div className="w-16 h-[1px] bg-gradient-to-r from-[#db2579] to-transparent" />
             </motion.div>
 
             <motion.p
@@ -155,8 +155,8 @@ export default function PortfolioGallery() {
                 onClick={() => setActiveCategory(category)}
                 className={`group relative px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 ${
                   activeCategory === category
-                    ? 'text-[#FDF8F0] bg-[#4c020f]'
-                    : 'text-[#4c020f] bg-transparent border border-[#4c020f]/30 hover:bg-[#4c020f]/10'
+                    ? 'text-[#fae6e6] bg-[#301822]'
+                    : 'text-[#301822] bg-transparent border border-[#301822]/30 hover:bg-[#301822]/10'
                 }`}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -164,7 +164,7 @@ export default function PortfolioGallery() {
                 <span className="relative z-10">{category}</span>
                 {activeCategory === category && (
                   <motion.div
-                    className="absolute inset-0 bg-[#4c020f]"
+                    className="absolute inset-0 bg-[#301822]"
                     layoutId="activeFilter"
                     transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                   />
@@ -176,7 +176,7 @@ export default function PortfolioGallery() {
       </div>
 
       {/* Projects Carousel Section */}
-      <div className="relative py-16 sm:py-20 md:py-24 bg-[#4c020f]">
+      <div className="relative py-16 sm:py-20 md:py-24 bg-[#301822]">
         <div className="container mx-auto px-4 sm:px-6 md:px-8">
           {/* Katara-style Horizontal Carousel */}
           <div className="relative mb-20">
@@ -199,7 +199,7 @@ export default function PortfolioGallery() {
                   >
                     {/* Katara-style Expandable Card - Horizontal */}
                     <motion.div
-                      className="relative bg-[#FDF8F0]/10 backdrop-blur-sm overflow-hidden transition-all duration-700 group-hover:shadow-2xl group-hover:shadow-[#FDF8F0]/20 h-[400px]"
+                      className="relative bg-[#fae6e6]/10 backdrop-blur-sm overflow-hidden transition-all duration-700 group-hover:shadow-2xl group-hover:shadow-[#fae6e6]/20 h-[400px]"
                       initial={{ width: "180px" }}
                       whileHover={{ 
                         width: "450px",
@@ -218,10 +218,10 @@ export default function PortfolioGallery() {
                         />
                         
                         {/* Gradient Overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#4c020f]/50 to-[#4c020f]/90" />
+                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#301822]/50 to-[#301822]/90" />
                         
                         {/* Hover Gradient */}
-                        <div className="absolute inset-0 bg-gradient-to-r from-[#4c020f]/95 via-[#4c020f]/70 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700" />
+                        <div className="absolute inset-0 bg-gradient-to-r from-[#301822]/95 via-[#301822]/70 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700" />
                       </div>
 
                       {/* Content Container */}
@@ -229,13 +229,13 @@ export default function PortfolioGallery() {
                         {/* Collapsed State - Vertical Text */}
                         <div className="flex flex-col items-center justify-end h-full group-hover:opacity-0 transition-opacity duration-300">
                           {/* Year Badge */}
-                          <div className="bg-[#D4AF37] text-[#2d2d2d] px-2 py-1 text-xs font-medium tracking-wide shadow-lg mb-4">
+                          <div className="bg-[#db2579] text-[#2d2d2d] px-2 py-1 text-xs font-medium tracking-wide shadow-lg mb-4">
                             {project.year}
                           </div>
                           
                           {/* Vertical Title */}
                           <div className="writing-mode-vertical-rl transform rotate-180">
-                            <h3 className="text-sm font-light text-[#FDF8F0] whitespace-nowrap">
+                            <h3 className="text-sm font-light text-[#fae6e6] whitespace-nowrap">
                               {project.title}
                             </h3>
                           </div>
@@ -248,29 +248,29 @@ export default function PortfolioGallery() {
                           whileHover={{ x: 0 }}
                         >
                           {/* Category Badge */}
-                          <div className="inline-block self-start bg-[#D4AF37] text-[#2d2d2d] px-3 py-1 text-xs font-medium tracking-widest uppercase shadow-lg mb-3">
+                          <div className="inline-block self-start bg-[#db2579] text-[#2d2d2d] px-3 py-1 text-xs font-medium tracking-widest uppercase shadow-lg mb-3">
                             {project.category}
                           </div>
 
                           {/* Expanded Title */}
-                          <h3 className="text-2xl font-light text-[#FDF8F0] mb-3 leading-tight">
+                          <h3 className="text-2xl font-light text-[#fae6e6] mb-3 leading-tight">
                             {project.title}
                           </h3>
 
                           {/* Year */}
-                          <p className="text-[#D4AF37] font-medium mb-4 text-sm tracking-wide">
+                          <p className="text-[#db2579] font-medium mb-4 text-sm tracking-wide">
                             {project.year}
                           </p>
 
                           {/* Description */}
-                          <p className="text-[#FDF8F0]/90 leading-relaxed font-light text-sm mb-6">
+                          <p className="text-[#fae6e6]/90 leading-relaxed font-light text-sm mb-6">
                             {project.description}
                           </p>
 
                           {/* Tags */}
                           <div className="flex flex-wrap gap-2 mb-6">
                             {project.tags.map((tag, tagIndex) => (
-                              <span key={tagIndex} className="text-xs bg-[#FDF8F0]/20 text-[#FDF8F0] px-2 py-1 rounded">
+                              <span key={tagIndex} className="text-xs bg-[#fae6e6]/20 text-[#fae6e6] px-2 py-1 rounded">
                                 {tag}
                               </span>
                             ))}
@@ -279,7 +279,7 @@ export default function PortfolioGallery() {
                           {/* Elegant Button */}
                           <Link href={`/portfolio/${project.id}`}>
                             <motion.button
-                              className="inline-flex items-center gap-2 text-[#FDF8F0] font-medium text-sm tracking-wide hover:gap-3 transition-all duration-300 bg-[#FDF8F0]/10 hover:bg-[#D4AF37] hover:text-[#2d2d2d] backdrop-blur-sm px-4 py-2 self-start"
+                              className="inline-flex items-center gap-2 text-[#fae6e6] font-medium text-sm tracking-wide hover:gap-3 transition-all duration-300 bg-[#fae6e6]/10 hover:bg-[#db2579] hover:text-[#2d2d2d] backdrop-blur-sm px-4 py-2 self-start"
                               whileHover={{ x: 5 }}
                             >
                               Explore Project
@@ -293,7 +293,7 @@ export default function PortfolioGallery() {
 
                       {/* Hover indicator */}
                       <motion.div
-                        className="absolute left-1/2 bottom-4 transform -translate-x-1/2 text-[#FDF8F0] opacity-70 group-hover:opacity-0 transition-opacity duration-300"
+                        className="absolute left-1/2 bottom-4 transform -translate-x-1/2 text-[#fae6e6] opacity-70 group-hover:opacity-0 transition-opacity duration-300"
                         animate={{ y: [0, 5, 0] }}
                         transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                       >
@@ -309,7 +309,7 @@ export default function PortfolioGallery() {
 
             {/* Scroll Hint */}
             <motion.div
-              className="text-center mt-4 text-[#FDF8F0]/60 text-sm font-light"
+              className="text-center mt-4 text-[#fae6e6]/60 text-sm font-light"
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ duration: 0.8, delay: 1 }}

@@ -12,7 +12,7 @@ const artworkCards = [
     description: "Exclusive designs for HH Sheikha Moza and Royal Commission.",
     color: "bg-white",
     textColor: "text-black",
-    borderColor: "border-[#4c020f]",
+    borderColor: "border-[#301822]",
     stackPosition: { x: -120, y: 0, rotate: -5 },
     gridPosition: { row: 0, col: 0 },
     projects: [
@@ -29,7 +29,7 @@ const artworkCards = [
     description: "Handcrafted silk collections with intricate patterns.",
     color: "bg-gray-100",
     textColor: "text-black",
-    borderColor: "border-[#D4AF37]",
+    borderColor: "border-[#db2579]",
     stackPosition: { x: -60, y: 20, rotate: -3 },
     gridPosition: { row: 0, col: 1 },
     projects: [
@@ -97,7 +97,7 @@ const artworkCards = [
     description: "Bridging traditional art with modern design aesthetics.",
     color: "bg-red-50",
     textColor: "text-black",
-    borderColor: "border-[#4c020f]",
+    borderColor: "border-[#301822]",
     stackPosition: { x: 180, y: 100, rotate: 6 },
     gridPosition: { row: 1, col: 2 },
     projects: [
@@ -263,14 +263,14 @@ export default function ArtistShowcase() {
   const router = useRouter();
   
   return (
-    <section className="relative min-h-screen bg-[#FDF8F0] py-12 sm:py-16 md:py-20 overflow-hidden">
+    <section className="relative min-h-screen bg-[#fae6e6] py-12 sm:py-16 md:py-20 overflow-hidden">
       {/* Decorative Elements */}
       <motion.div
         className="absolute top-10 right-10 sm:top-20 sm:right-20 w-12 h-12 sm:w-16 sm:h-16 z-0"
         animate={{ rotate: 360 }}
         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
       >
-        <svg viewBox="0 0 100 100" className="w-full h-full text-[#4c020f]/10">
+        <svg viewBox="0 0 100 100" className="w-full h-full text-[#301822]/10">
           <polygon points="50,5 61,35 95,35 68,57 79,91 50,70 21,91 32,57 5,35 39,35" fill="currentColor" />
         </svg>
       </motion.div>
@@ -280,7 +280,7 @@ export default function ArtistShowcase() {
         animate={{ rotate: -360 }}
         transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
       >
-        <svg viewBox="0 0 100 100" className="w-full h-full text-[#D4AF37]/10">
+        <svg viewBox="0 0 100 100" className="w-full h-full text-[#db2579]/10">
           <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="10 5" />
         </svg>
       </motion.div>
@@ -491,7 +491,7 @@ export default function ArtistShowcase() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.15 }}
                     className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold ${
-                      line.highlight ? "text-[#4c020f]" : "text-black"
+                      line.highlight ? "text-[#301822]" : "text-black"
                     }`}
                     style={{ fontFamily: "'Outfit', sans-serif" }}
                   >
@@ -514,12 +514,12 @@ export default function ArtistShowcase() {
               <div className="flex gap-2 mt-3 sm:mt-4">
                 <div
                   className={`w-8 sm:w-10 md:w-12 h-1 rounded-full transition-colors duration-500 ${
-                    !isGridView ? "bg-[#4c020f]" : "bg-gray-300"
+                    !isGridView ? "bg-[#301822]" : "bg-gray-300"
                   }`}
                 />
                 <div
                   className={`w-8 sm:w-10 md:w-12 h-1 rounded-full transition-colors duration-500 ${
-                    isGridView ? "bg-[#4c020f]" : "bg-gray-300"
+                    isGridView ? "bg-[#301822]" : "bg-gray-300"
                   }`}
                 />
               </div>
@@ -602,7 +602,7 @@ export default function ArtistShowcase() {
                           className="relative h-full w-full"
                         >
                           {/* Top Label - Category Name */}
-                          <div className="absolute top-0 left-0 right-0 bg-[#4c020f] text-white px-3 py-1.5 sm:px-4 sm:py-2 z-10">
+                          <div className="absolute top-0 left-0 right-0 bg-[#301822] text-white px-3 py-1.5 sm:px-4 sm:py-2 z-10">
                             <p className="text-[10px] sm:text-xs font-bold uppercase tracking-wider">{card.title}</p>
                           </div>
 
@@ -663,7 +663,7 @@ export default function ArtistShowcase() {
           transition={{ delay: 1 }}
         >
           <motion.button
-            className="px-6 py-3 sm:px-8 sm:py-4 bg-[#4c020f] text-white rounded-full font-semibold text-base sm:text-lg hover:bg-[#6a0310] transition-colors"
+            className="px-6 py-3 sm:px-8 sm:py-4 bg-[#301822] text-white rounded-full font-semibold text-base sm:text-lg hover:bg-[#6a0310] transition-colors"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={()=>{
@@ -676,7 +676,7 @@ export default function ArtistShowcase() {
       </div>
 
       {/* Background Gradient Effect */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#4c020f]/5 via-transparent to-[#D4AF37]/5 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#301822]/5 via-transparent to-[#db2579]/5 pointer-events-none" />
     </section>
   );
 }

@@ -1,94 +1,136 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import Image from 'next/image';
 
+/**
+ * All 18 partnership logos from the partnerships folder
+ * Organized by category for better management
+ */
 const partners = [
+  // Root Level Logos (3)
   {
     id: 1,
-    name: 'Qatar Museums',
-    logo: 'QM',
-    category: 'Cultural Institution',
+    name: 'British Council',
+    image: '/images/partnerships/British-council-logo.png',
+    category: 'Cultural Partner',
   },
   {
     id: 2,
-    name: 'Ministry of Culture',
-    logo: 'MOC',
-    category: 'Government Partner',
+    name: 'Human Rights International Federation',
+    image: '/images/partnerships/Human-Rights-Int%27l-Federation-logo.jpeg',
+    category: 'Human Rights',
   },
   {
     id: 3,
-    name: 'Qatar Foundation',
-    logo: 'QF',
-    category: 'Educational Partner',
+    name: 'UNESCO',
+    image: '/images/partnerships/unesco-logo.png',
+    category: 'International',
   },
+  
+  // Government Bodies (4)
   {
     id: 4,
-    name: 'MAPS International',
-    logo: 'MAPS',
-    category: 'Business',
+    name: 'Katara Cultural Village',
+    image: '/images/partnerships/government-bodies/katara-cultural-village/collaboration.jpg',
+    category: 'Government',
   },
   {
     id: 5,
-    name: 'Art Gallery Network',
-    logo: 'AGN',
-    category: 'Gallery Partner',
+    name: 'Qatar Foundation',
+    image: '/images/partnerships/government-bodies/qatar-foundation/partnership.jpg',
+    category: 'Educational Partner',
   },
   {
     id: 6,
-    name: 'Design Council',
-    logo: 'DC',
-    category: 'Design Partner',
+    name: 'Qatar National Library',
+    image: '/images/partnerships/government-bodies/qatar-national-library/programs.jpg',
+    category: 'Educational',
   },
+  
+  // Cultural Institutions (3)
   {
     id: 7,
-    name: 'UNESCO Qatar',
-    logo: 'UNESCO',
-    category: 'International',
+    name: 'Fire Station Artists',
+    image: '/images/partnerships/cultural-institutions/fire-state-artists/residency.jpg',
+    category: 'Artist Residency',
   },
   {
     id: 8,
-    name: 'Qatar Tourism',
-    logo: 'QT',
-    category: 'Tourism Partner',
+    name: 'Mathaf Arab Museum',
+    image: '/images/partnerships/cultural-institutions/mathaf-arab-museum/collaboration.jpg',
+    category: 'Museum Partner',
+  },
+  {
+    id: 9,
+    name: 'National Museum of Qatar',
+    image: '/images/partnerships/cultural-institutions/national-museum-qatar/partnership.jpg',
+    category: 'Museum',
+  },
+  
+  // Ministries (4)
+  {
+    id: 10,
+    name: 'Ministry of Culture',
+    image: '/images/partnerships/ministries/culture/partnership.jpg',
+    category: 'Government Partner',
+  },
+  {
+    id: 11,
+    name: 'Ministry of Education',
+    image: '/images/partnerships/ministries/education/collaboration.jpg',
+    category: 'Educational',
+  },
+  {
+    id: 12,
+    name: 'Ministry of Foreign Affairs',
+    image: '/images/partnerships/ministries/foreign-affairs/diplomacy.jpg',
+    category: 'Diplomatic',
+  },
+  {
+    id: 13,
+    name: 'Ministry of Youth & Sports',
+    image: '/images/partnerships/ministries/youth-sports/partnership.jpg',
+    category: 'Youth Development',
+  },
+  
+  // NGOs (4)
+  {
+    id: 14,
+    name: 'Al Fakhoora',
+    image: '/images/partnerships/ngos/al-fakhoora/education.jpg',
+    category: 'Education NGO',
+  },
+  {
+    id: 15,
+    name: 'Education Above All',
+    image: '/images/partnerships/ngos/education-above-all/programs.jpg',
+    category: 'NGO Partner',
+  },
+  {
+    id: 16,
+    name: 'Qatar Charity',
+    image: '/images/partnerships/ngos/qatar-charity/initiatives.jpg',
+    category: 'Charity',
+  },
+  {
+    id: 17,
+    name: 'Reach Out to Asia',
+    image: '/images/partnerships/ngos/reach-out-asia/programs.jpg',
+    category: 'Development',
   },
 ];
 
 export default function PartnersSection() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const itemsPerView = 6;
-  const totalSlides = Math.ceil(partners.length / itemsPerView);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % totalSlides);
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [totalSlides]);
-
-  const handlePrevious = () => {
-    setCurrentIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
-  };
-
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % totalSlides);
-  };
-
-  const visiblePartners = partners.slice(
-    currentIndex * itemsPerView,
-    (currentIndex + 1) * itemsPerView
-  );
-
   return (
-    <section className="relative py-20 px-4 md:px-8 bg-[#4c020f] overflow-hidden">
+    <section className="relative py-20 px-4 md:px-8 bg-[#301822] overflow-hidden">
       {/* Background decorative elements */}
       <motion.div
         className="absolute top-10 right-10 w-32 h-32 opacity-5"
         animate={{ rotate: 360 }}
         transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
       >
-        <svg viewBox="0 0 100 100" fill="#4c020f">
+        <svg viewBox="0 0 100 100" fill="#301822">
           <path d="M50 10 L61 35 L88 35 L67 52 L77 77 L50 60 L23 77 L33 52 L12 35 L39 35 Z" />
         </svg>
       </motion.div>
@@ -98,7 +140,7 @@ export default function PartnersSection() {
         animate={{ rotate: -360 }}
         transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
       >
-        <svg viewBox="0 0 100 100" fill="none" stroke="#D4AF37" strokeWidth="2">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#db2579" strokeWidth="2">
           <circle cx="50" cy="50" r="40" strokeDasharray="5,5" />
           <circle cx="50" cy="50" r="30" strokeDasharray="3,3" opacity="0.6" />
         </svg>
@@ -118,11 +160,11 @@ export default function PartnersSection() {
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="w-20 h-1 bg-gradient-to-r from-[#D4AF37] to-[#FDF8F0] mx-auto mb-6"
+            className="w-20 h-1 bg-gradient-to-r from-[#db2579] to-[#fae6e6] mx-auto mb-6"
           />
           
           <h2 className="text-4xl md:text-5xl font-serif text-white mb-4">
-            Trusted by the <span className="text-[#D4AF37]">best</span>.
+            Trusted by the <span className="text-[#db2579]">best</span>.
           </h2>
           
           <p className="text-base md:text-lg text-white/80 max-w-2xl mx-auto">
@@ -130,123 +172,77 @@ export default function PartnersSection() {
           </p>
         </motion.div>
 
-        {/* Partners Grid with Carousel */}
-        <div className="relative">
-          <motion.div
-            key={currentIndex}
-            initial={{ opacity: 0, x: 100 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -100 }}
-            transition={{ duration: 0.6 }}
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-12"
+        {/* Infinite Marquee - Single Row */}
+        <div className="relative mb-16 overflow-hidden">
+          <motion.div 
+            className="flex gap-8"
+            animate={{
+              x: [0, '-50%'],
+            }}
+            transition={{
+              x: {
+                repeat: Infinity,
+                repeatType: "loop",
+                duration: 28,
+                ease: "linear",
+              },
+            }}
+            style={{
+              willChange: 'transform',
+            }}
           >
-            {visiblePartners.map((partner, index) => (
-              <motion.div
-                key={partner.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -5, scale: 1.05 }}
-                className="relative group"
+            {/* First set of logos */}
+            {partners.map((partner) => (
+              <div
+                key={`first-${partner.id}`}
+                className="flex-shrink-0 group"
               >
-                <div className="flex flex-col items-center justify-center p-6 rounded-2xl bg-gradient-to-br from-[#FDF8F0] to-[#F5EFE0] border border-[#2d2d2d]/10 hover:border-[#D4AF37]/40 transition-all duration-300 h-32">
-                  {/* Logo placeholder */}
-                  <div className="text-3xl font-bold text-[#4c020f]/30 group-hover:text-[#4c020f]/60 transition-colors duration-300">
-                    {partner.logo}
-                  </div>
+                <div className="relative w-[180px] h-[120px] rounded-xl bg-white/95 backdrop-blur-sm p-4 flex items-center justify-center shadow-lg border border-white/20 transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl group-hover:border-[#db2579]/40">
+                  <Image
+                    src={partner.image}
+                    alt={partner.name}
+                    fill
+                    className="object-contain p-3 grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500"
+                    sizes="180px"
+                  />
                   
-                  {/* Hover overlay */}
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    whileHover={{ opacity: 1 }}
-                    className="absolute inset-0 bg-gradient-to-br from-[#4c020f]/5 to-[#D4AF37]/5 rounded-2xl flex items-center justify-center p-3"
-                  >
-                    <div className="text-center">
-                      <p className="text-xs font-medium text-[#2d2d2d] mb-1">
-                        {partner.name}
-                      </p>
-                      <p className="text-[10px] text-[#2d2d2d]/60">
-                        {partner.category}
-                      </p>
+                  {/* Tooltip on hover */}
+                  <div className="absolute -bottom-16 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10">
+                    <div className="bg-white/95 backdrop-blur-sm px-4 py-2 rounded-lg shadow-xl border border-[#db2579]/30 whitespace-nowrap">
+                      <p className="text-sm font-medium text-[#301822]">{partner.name}</p>
+                      <p className="text-xs text-[#2d2d2d]/60">{partner.category}</p>
                     </div>
-                  </motion.div>
+                  </div>
                 </div>
-              </motion.div>
+              </div>
+            ))}
+              
+            {/* Duplicate set for seamless loop */}
+            {partners.map((partner) => (
+              <div
+                key={`second-${partner.id}`}
+                className="flex-shrink-0 group"
+              >
+                <div className="relative w-[180px] h-[120px] rounded-xl bg-white/95 backdrop-blur-sm p-4 flex items-center justify-center shadow-lg border border-white/20 transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl group-hover:border-[#db2579]/40">
+                  <Image
+                    src={partner.image}
+                    alt={partner.name}
+                    fill
+                    className="object-contain p-3 grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500"
+                    sizes="180px"
+                  />
+                  
+                  {/* Tooltip on hover */}
+                  <div className="absolute -bottom-16 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10">
+                    <div className="bg-white/95 backdrop-blur-sm px-4 py-2 rounded-lg shadow-xl border border-[#db2579]/30 whitespace-nowrap">
+                      <p className="text-sm font-medium text-[#301822]">{partner.name}</p>
+                      <p className="text-xs text-[#2d2d2d]/60">{partner.category}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             ))}
           </motion.div>
-
-          {/* Navigation Arrows */}
-          <div className="flex justify-center items-center gap-4">
-            <motion.button
-              onClick={handlePrevious}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              className="w-12 h-12 rounded-full bg-[#FDF8F0] border-2 border-[#D4AF37]/30 hover:border-[#D4AF37]/60 flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-md"
-              aria-label="Previous partners"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                className="text-[#4c020f]"
-              >
-                <path
-                  d="M12 16L6 10L12 4"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </motion.button>
-
-            {/* Pagination Dots */}
-            <div className="flex gap-2">
-              {Array.from({ length: totalSlides }).map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentIndex(index)}
-                  className="group"
-                  aria-label={`Go to slide ${index + 1}`}
-                >
-                  <motion.div
-                    animate={{
-                      width: currentIndex === index ? 32 : 8,
-                      backgroundColor:
-                        currentIndex === index ? '#D4AF37' : '#FDF8F080',
-                    }}
-                    transition={{ duration: 0.3 }}
-                    className="h-2 rounded-full"
-                  />
-                </button>
-              ))}
-            </div>
-
-            <motion.button
-              onClick={handleNext}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              className="w-12 h-12 rounded-full bg-[#FDF8F0] border-2 border-[#D4AF37]/30 hover:border-[#D4AF37]/60 flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-md"
-              aria-label="Next partners"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                className="text-[#4c020f]"
-              >
-                <path
-                  d="M8 4L14 10L8 16"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </motion.button>
-          </div>
         </div>
 
         {/* Bottom Stats/Info */}
@@ -258,7 +254,7 @@ export default function PartnersSection() {
           className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8"
         >
           <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-[#D4AF37] mb-2">
+            <div className="text-3xl md:text-4xl font-bold text-[#db2579] mb-2">
               300+
             </div>
             <div className="text-sm text-white/80">
@@ -267,7 +263,7 @@ export default function PartnersSection() {
           </div>
           
           <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-[#D4AF37] mb-2">
+            <div className="text-3xl md:text-4xl font-bold text-[#db2579] mb-2">
               65+
             </div>
             <div className="text-sm text-white/80">
@@ -276,7 +272,7 @@ export default function PartnersSection() {
           </div>
           
           <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-[#D4AF37] mb-2">
+            <div className="text-3xl md:text-4xl font-bold text-[#db2579] mb-2">
               50+
             </div>
             <div className="text-sm text-white/80">
@@ -285,7 +281,7 @@ export default function PartnersSection() {
           </div>
           
           <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-[#D4AF37] mb-2">
+            <div className="text-3xl md:text-4xl font-bold text-[#db2579] mb-2">
               15+
             </div>
             <div className="text-sm text-white/80">
